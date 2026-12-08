@@ -1,0 +1,2 @@
+{{- /* Nom de fichier d'un rapport : 2025 + pdf -> B25.pdf */ -}}
+{{- return printf "B%02d.%s" (mod .annee 100) .ext -}}

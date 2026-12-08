@@ -1,0 +1,3 @@
+{{- /* Version d'une page dans la langue par défaut du site (cible du hreflang x-default). */ -}}
+{{- $langue := hugo.Sites.Default.Language.Lang -}}
+{{- return index (where .AllTranslations "Language.Lang" $langue) 0 -}}

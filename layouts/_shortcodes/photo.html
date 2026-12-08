@@ -1,0 +1,5 @@
+{{- /* Une photo de galerie : static/assets/photos/<src>.webp. Les panoramas (ratio > 3) prennent toute la largeur. */ -}}
+{{- $fichier := printf "assets/photos/%s.webp" (.Get "src") -}}
+{{- $dim := partial "image-dimensions.html" $fichier -}}
+{{- $panorama := gt (div (float $dim.Width) $dim.Height) 3.0 -}}
+<li class="gallery__item{{ if $panorama }} gallery__item--wide{{ end }}"><img src="/{{ $fichier }}" width="{{ $dim.Width }}" height="{{ $dim.Height }}" alt="{{ .Get "alt" | htmlUnescape }}" loading="lazy"></li>

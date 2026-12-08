@@ -1,0 +1,32 @@
+# Rapports des éditions précédentes, du plus récent au plus ancien.
+# Pour une nouvelle édition (ex. 2026) : déposer static/docs/rapports/B26.pdf et sa couverture
+# static/assets/rapports/B26.webp, puis ajouter une ligne en tête de liste.
+# calameo : identifiant de la publication sur Calaméo (null = lien vers la page du compte).
+- annee: 2025
+  calameo: null
+- annee: 2024
+  calameo: "000545296137c3d49ddb1"
+- annee: 2023
+  calameo: "000545296a02c4a979e6a"
+- annee: 2022
+  calameo: "000545296c3cea37029bc"
+- annee: 2021
+  calameo: "0005452961273b315ded3"
+- annee: 2020
+  calameo: "000545296b0d40725a4a3"
+- annee: 2019
+  calameo: "000545296743b35459b87"
+- annee: 2018
+  calameo: "00054529662a84fad051e"
+- annee: 2017
+  calameo: "0005452969313fe323399"
+- annee: 2016
+  calameo: "000545296c9f020e6114e"
+- annee: 2015
+  calameo: "00054529623b55f644848"
+- annee: 2014
+  calameo: "000545296c04cd561f0c9"
+- annee: 2013
+  calameo: "00054529691eff2423b2d"
+- annee: 2012
+  calameo: "00054529643232c85f813"

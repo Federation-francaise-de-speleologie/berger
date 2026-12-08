@@ -1,0 +1,3 @@
+{{- /* Type d'un fichier d'après son extension : docs/plan.pdf -> PDF */ -}}
+{{- $type := path.Ext . | strings.TrimPrefix "." | upper -}}
+{{- return $type -}}

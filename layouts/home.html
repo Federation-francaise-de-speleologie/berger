@@ -1,0 +1,147 @@
+{{- /* Page d'accueil. Les textes viennent de content/<langue>/_index.md, les éléments non traduits
+     (icônes) de data/accueil.yaml, l'édition et les dates de hugo.toml. */ -}}
+{{ define "head" }}
+{{- $evenement := dict
+  "@context" "https://schema.org"
+  "@type" "Event"
+  "name" site.Params.edition
+  "description" .Description
+  "inLanguage" site.Language.Lang
+  "url" .Permalink
+  "image" (site.Params.affiche | absURL)
+  "startDate" site.Params.dateDebut
+  "endDate" site.Params.dateFin
+  "eventStatus" "https://schema.org/EventScheduled"
+  "eventAttendanceMode" "https://schema.org/OfflineEventAttendanceMode"
+  "location" (dict "@type" "Place" "name" "Ferme des Prés Lauzés"
+    "address" (dict "@type" "PostalAddress" "addressLocality" "Méaudre" "postalCode" "38112" "addressCountry" "FR"))
+  "organizer" (dict "@type" "Organization" "name" "Fédération française de spéléologie" "url" "https://ffspeleo.fr")
+}}
+<script type="application/ld+json">
+{{ $evenement | jsonify (dict "indent" "  " "noHTMLEscape" true) | safeJS }}
+</script>
+{{ end }}
+
+{{ define "main" }}
+{{- $textes := .Params }}
+{{- $accueil := hugo.Data.accueil }}
+{{- $fleche := `<span aria-hidden="true">→</span>` | safeHTML }}
+{{- $affiche := site.Params.affiche }}
+{{- $afficheWebp := replace $affiche ".jpg" "" }}
+{{- $dimAffiche := partial "image-dimensions.html" $affiche }}
+<section class="wrap hero-section" aria-labelledby="titre">
+  <div class="hero inverse">
+    <div class="hero__text">
+      {{- with $textes.dates }}
+      <p class="badge"><time datetime="{{ site.Params.dateDebut }}">{{ .debut | safeHTML }}</time> {{ $fleche }}<span class="sr-only">{{ .liaison | safeHTML }}</span> <time datetime="{{ site.Params.dateFin }}">{{ .fin | safeHTML }}</time> · {{ .lieu | safeHTML }}</p>
+      {{- end }}
+      <h1 id="titre" class="tight">{{ $textes.titre | safeHTML }}</h1>
+      <p class="hero__lead">{{ $textes.chapo | safeHTML }}</p>
+      <div class="actions">
+        <a class="btn btn--light" href="#etapes">{{ $textes.bouton_etapes | safeHTML }}</a>
+        <a class="btn btn--outline" href="#camp">{{ $textes.bouton_camp | safeHTML }}</a>
+      </div>
+    </div>
+    <div class="hero__media">
+      <picture>
+        <source type="image/webp" srcset="/{{ $afficheWebp }}-300.webp 300w, /{{ $afficheWebp }}.webp {{ $dimAffiche.Width }}w" sizes="290px">
+        <img class="poster" src="/{{ $affiche }}" width="{{ $dimAffiche.Width }}" height="{{ $dimAffiche.Height }}" alt="{{ i18n "poster_alt" site.Params | htmlUnescape }}" fetchpriority="high">
+      </picture>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" aria-label="{{ $textes.chiffres.label | htmlUnescape }}">
+  <dl class="facts">
+    {{- range $textes.chiffres.liste }}
+    {{ partial "chiffre.html" . }}
+    {{- end }}
+  </dl>
+</section>
+
+<section id="etapes" class="wrap steps-section" aria-labelledby="etapes-titre">
+  <h2 id="etapes-titre" class="section-title tight">{{ $textes.etapes.titre | safeHTML }}</h2>
+  <ol class="steps">
+    {{- range $i, $etape := $textes.etapes.liste }}
+    <li class="step">
+      <div class="step__icon">{{ partial "icone.html" (dict "nom" (index $accueil.icones_etapes $i)) }}</div>
+      <h3>{{ $etape.titre | safeHTML }}</h3>
+      <p>{{ $etape.texte | safeHTML }}</p>
+    </li>
+    {{- end }}
+  </ol>
+  {{ partial "bouton-inscription.html" dict }}
+</section>
+
+{{- with $textes.camp }}
+<section id="camp" class="wrap camp-section" aria-labelledby="camp-titre">
+  <div class="camp-intro">
+    <div class="camp-intro__text">
+      <p class="eyebrow">{{ .surtitre | safeHTML }}</p>
+      <h2 id="camp-titre" class="tight">{{ .titre | safeHTML }}</h2>
+      <p class="camp-intro__lead">{{ .texte | safeHTML }}</p>
+    </div>
+    <div class="price">
+      <p class="price__amount">{{ .prix | safeHTML }}</p>
+      <p class="price__unit">{{ .prix_unite | safeHTML }}</p>
+      <p class="price__note">{{ .prix_note | safeHTML }}</p>
+    </div>
+  </div>
+  <ul class="amenities" aria-label="{{ .equipements_label | htmlUnescape }}">
+    {{- range $i, $equipement := .equipements }}
+    <li class="amenity{{ if eq (add $i 1) $accueil.equipement_mis_en_avant }} amenity--dark{{ end }}">
+      {{ partial "icone.html" (dict "nom" (index $accueil.icones_equipements $i) "taille" 22) }}
+      <div><h3>{{ $equipement.titre | safeHTML }}</h3><p>{{ $equipement.texte | safeHTML }}</p></div>
+    </li>
+    {{- end }}
+  </ul>
+  <p class="more-link"><a href="{{ (site.GetPage "/camp").RelPermalink }}">{{ .lien | safeHTML }} {{ $fleche }}</a></p>
+</section>
+{{- end }}
+
+{{- with $textes.infos }}
+<section id="infos" class="infos-section" aria-labelledby="infos-titre">
+  <div class="wrap infos">
+    <div class="infos__intro">
+      <h2 id="infos-titre">{{ .titre | safeHTML }}</h2>
+      <p>{{ .texte | safeHTML }}</p>
+    </div>
+    <ul class="link-list">
+      {{- range .liens }}
+      {{ partial "carte-lien.html" . }}
+      {{- end }}
+    </ul>
+  </div>
+</section>
+{{- end }}
+
+{{- with $textes.histoire }}
+<section class="wrap history-section" aria-labelledby="histoire-titre">
+  <div class="history inverse">
+    <p class="history__year" aria-hidden="true">1956</p>
+    <div class="history__text">
+      <h2 id="histoire-titre">{{ .titre | safeHTML }}</h2>
+      <p>{{ .texte | safeHTML }}</p>
+      <a href="{{ site.Params.liens.record1956 }}">{{ .lien | safeHTML }} {{ $fleche }}</a>
+    </div>
+  </div>
+</section>
+{{- end }}
+
+{{- /* Rapports : les plus récents en tuiles, puis une tuile vers la page de tous les rapports. */}}
+{{- $recents := first site.Params.rapportsAccueil hugo.Data.rapports }}
+{{- $anciens := after site.Params.rapportsAccueil hugo.Data.rapports }}
+<section id="rapports" class="wrap reports-section" aria-labelledby="rapports-titre">
+  <h2 id="rapports-titre">{{ $textes.rapports.titre | safeHTML }}</h2>
+  <ul class="reports">
+    {{- range $recents }}
+    <li><a class="report" href="/docs/rapports/{{ partial "fichier-rapport.html" (dict "annee" .annee "ext" "pdf") }}"><span class="sr-only">{{ i18n "report" | safeHTML }} </span>{{ .annee }}<span class="sr-only"> (PDF)</span></a></li>
+    {{- end }}
+    {{- with $anciens }}
+    {{- $plusRecent := (index . 0).annee }}
+    {{- $plusAncien := (index . (sub (len .) 1)).annee }}
+    <li><a class="report report--more" href="{{ (site.GetPage "/rapports").RelPermalink }}#annee-{{ $plusRecent }}"><span class="sr-only">{{ i18n "reports" | safeHTML }} </span>{{ $plusAncien }} {{ $fleche }}<span class="sr-only">–</span> {{ $plusRecent }}</a></li>
+    {{- end }}
+  </ul>
+</section>
+{{ end }}

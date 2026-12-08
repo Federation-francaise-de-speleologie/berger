@@ -1,0 +1,81 @@
+# Configuration Hugo du site Berger — https://gohugo.io/
+# Construire le site : `hugo --cleanDestinationDir` (résultat dans public/, à envoyer par FTP).
+# Prévisualiser : `hugo server --renderToMemory` puis http://localhost:1313
+
+baseURL = "https://berger.ffspeleo.fr/"
+title = "camp berger"  # nom du site : logo, og:site_name
+defaultContentLanguage = "fr"
+defaultContentLanguageInSubdir = false  # français à la racine, les autres langues dans /en/, /es/, /de/
+disableKinds = ["taxonomy", "term", "rss", "section", "sitemap"]
+enableRobotsTXT = false  # static/robots.txt est copié tel quel
+disableHugoGeneratorInject = true
+disableDefaultLanguageRedirect = true  # pas de page /fr/ qui redirige vers /
+
+[module.hugoVersion]
+  min = "0.146.0"  # organisation des gabarits layouts/_partials et layouts/_shortcodes
+
+# --- Édition en cours : à mettre à jour chaque année -----------------------------------------
+# Les textes rédigés (titres, descriptions, dates en toutes lettres) sont dans content/<langue>/.
+[params]
+  edition = "Berger 2027"
+  dateDebut = "2027-07-17"
+  dateFin = "2027-08-08"
+  affiche = "assets/affiche-berger-2027.jpg"  # dans static/ ; variantes .webp et -300.webp à côté
+  rapportsAccueil = 5                          # rapports récents affichés en tuile sur l'accueil
+
+[params.inscription]
+  mail = "r.limagne@gmail.com"  # destinataire des demandes de formulaire d'inscription
+  nom = "Rémy Limagne"          # signature des pages
+
+[params.liens]  # adresses externes communes à toutes les langues
+  facebook = "https://www.facebook.com/groups/816551028409538/"
+  record1956 = "https://gouffre-berger.com/record-monde-1956-1122-metres/"
+  calameoCompte = "https://www.calameo.com/accounts/545296"
+
+# --- Langues ------------------------------------------------------------------------------------
+[languages]
+  [languages.fr]
+    weight = 1
+    label = "Français"
+    locale = "fr-FR"
+    contentDir = "content/fr"
+    [languages.fr.params]
+      ogLocale = "fr_FR"
+  [languages.en]
+    weight = 2
+    label = "English"
+    locale = "en-GB"
+    contentDir = "content/en"
+    [languages.en.params]
+      ogLocale = "en_GB"
+  [languages.es]
+    weight = 3
+    label = "Español"
+    locale = "es-ES"
+    contentDir = "content/es"
+    [languages.es.params]
+      ogLocale = "es_ES"
+  [languages.de]
+    weight = 4
+    label = "Deutsch"
+    locale = "de-DE"
+    contentDir = "content/de"
+    [languages.de.params]
+      ogLocale = "de_DE"
+
+# --- Sitemap : un seul fichier /sitemap.xml pour toutes les langues (layouts/home.sitemapcomplet.xml)
+[outputFormats.sitemapcomplet]
+  mediaType = "application/xml"
+  baseName = "sitemap"
+  isPlainText = true
+  root = true
+[outputs]
+  home = ["html", "sitemapcomplet"]
+
+# --- Markdown -----------------------------------------------------------------------------------
+[markup.goldmark.renderer]
+  unsafe = true  # autorise le HTML dans le Markdown (espaces insécables, <br>, etc.)
+[markup.goldmark.extensions]
+  typographer = false  # garde la typographie telle qu'écrite dans les textes
+[markup.goldmark.parser]
+  autoHeadingID = false

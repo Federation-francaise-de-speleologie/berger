@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "berger", "runtimeExecutable": "hugo", "runtimeArgs": ["server", "--port", "8765", "--disableFastRender", "--renderToMemory"], "port": 8765 }
+  ]
+}

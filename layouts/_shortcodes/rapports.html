@@ -1,0 +1,16 @@
+{{- /* Grille de tous les rapports (data/rapports.yaml) : couverture, PDF et lecture en ligne sur Calaméo. */ -}}
+<ul class="report-grid">
+{{- range hugo.Data.rapports }}
+  {{- $pdf := printf "docs/rapports/%s" (partial "fichier-rapport.html" (dict "annee" .annee "ext" "pdf")) }}
+  {{- $couverture := printf "assets/rapports/%s" (partial "fichier-rapport.html" (dict "annee" .annee "ext" "webp")) }}
+  {{- $dim := partial "image-dimensions.html" $couverture }}
+  {{- $enLigne := site.Params.liens.calameoCompte }}
+  {{- with .calameo }}{{ $enLigne = printf "https://www.calameo.com/read/%v" . }}{{ end }}
+  <li class="report-card" id="annee-{{ .annee }}">
+    <img src="/{{ $couverture }}" width="{{ $dim.Width }}" height="{{ $dim.Height }}" alt="" loading="lazy">
+    <h2>Berger {{ .annee }}</h2>
+    <p><a href="/{{ $pdf }}">PDF<span class="sr-only"> {{ i18n "report" | safeHTML }} {{ .annee }}</span> · {{ partial "taille-fichier.html" $pdf | safeHTML }}</a></p>
+    <p><a href="{{ $enLigne }}">{{ i18n "read_online" | safeHTML }}<span class="sr-only"> {{ i18n "report" | safeHTML }} {{ .annee }} {{ i18n "on_calameo" | safeHTML }}</span></a></p>
+  </li>
+{{- end }}
+</ul>

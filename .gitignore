@@ -1,0 +1,6 @@
+# Site construit par Hugo (à reconstruire avec `hugo --cleanDestinationDir`)
+/public/
+/resources/_gen/
+.hugo_build.lock
+
+.DS_Store

@@ -1,0 +1,11 @@
+{{- /* Image avec légende.
+     {{< image src="camp-BC2" alt="Description de l'image" legende="Légende visible" grand="docs/plan.jpg" >}}
+     src : nom du fichier static/assets/photos/<src>.webp ; grand (optionnel) : lien « voir en grand ». */ -}}
+{{- $fichier := printf "assets/photos/%s.webp" (.Get "src") -}}
+{{- $dim := partial "image-dimensions.html" $fichier -}}
+<figure class="figure">
+  <img src="/{{ $fichier }}" width="{{ $dim.Width }}" height="{{ $dim.Height }}" alt="{{ .Get "alt" | htmlUnescape }}" loading="lazy">
+  <figcaption>{{ .Get "legende" | safeHTML }}
+  {{- with .Get "grand" }} <a href="/{{ . }}">{{ i18n "see_large" | safeHTML }}<span class="sr-only"> ({{ partial "type-fichier.html" . }})</span></a>{{ end -}}
+  </figcaption>
+</figure>

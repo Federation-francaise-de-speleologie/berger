@@ -1,0 +1,3 @@
+{{- /* Bouton « Demander le formulaire d'inscription » (mailto). Paramètre : gauche (aligné à gauche). */ -}}
+{{- $objet := replace (urlquery (i18n "mail_subject" site.Params)) "+" "%20" -}}
+<p class="cta{{ if .gauche }} cta--left{{ end }}"><a class="btn btn--primary" href="{{ printf "mailto:%s?subject=%s" site.Params.inscription.mail $objet | safeURL }}">{{ i18n "cta" | safeHTML }}</a></p>

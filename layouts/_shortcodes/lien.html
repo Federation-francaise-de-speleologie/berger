@@ -1,0 +1,8 @@
+{{- /* Un lien en carte. Cible : page="faq" (page du site), fichier="docs/x.pdf" (type et poids affichés
+     automatiquement), externe="facebook" (adresse de [params.liens] dans hugo.toml) ou url="https://…" ;
+     service="Google Maps" (optionnel) s'affiche devant la flèche. */ -}}
+{{- $parametres := dict "texte" (.Inner | strings.TrimSpace) -}}
+{{- range $cle := slice "page" "fichier" "externe" "url" "service" -}}
+  {{- with $.Get $cle }}{{ $parametres = merge $parametres (dict $cle .) }}{{ end -}}
+{{- end -}}
+{{ partial "carte-lien.html" $parametres }}

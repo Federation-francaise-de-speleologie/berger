@@ -1,0 +1,110 @@
+{{- /* Squelette commun à toutes les pages : <head>, en-tête, pied de page.
+     Règle d'échappement des textes (qui peuvent contenir des entités comme &nbsp;) :
+     dans le contenu d'une balise → safeHTML ; dans un attribut → htmlUnescape (Hugo réécrit ensuite). */ -}}
+{{- $accueil := site.Home -}}
+{{- $titre := .Params.titre_onglet | default (cond .IsHome .Title (printf "%s · %s" .Title site.Params.edition)) -}}
+{{- $partage := .Params.titre_partage | default .Title -}}
+{{- $css := resources.Get "css/site.css" | fingerprint "sha256" -}}
+{{- $affiche := partial "image-dimensions.html" site.Params.affiche -}}
+<!doctype html>
+<html lang="{{ site.Language.Lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ $titre | htmlUnescape }}</title>
+<meta name="description" content="{{ .Description | htmlUnescape }}">
+<link rel="canonical" href="{{ .Permalink }}">
+{{- range .AllTranslations }}
+<link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">
+{{- end }}
+<link rel="alternate" hreflang="x-default" href="{{ (partial "version-par-defaut.html" .).Permalink }}">
+<meta name="theme-color" content="#245c43">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:title" content="{{ $partage | htmlUnescape }}">
+<meta property="og:description" content="{{ .Description | htmlUnescape }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:locale" content="{{ site.Language.Params.ogLocale }}">
+{{- range .Translations }}
+<meta property="og:locale:alternate" content="{{ .Language.Params.ogLocale }}">
+{{- end }}
+<meta property="og:image" content="{{ site.Params.affiche | absURL }}">
+<meta property="og:image:width" content="{{ $affiche.Width }}">
+<meta property="og:image:height" content="{{ $affiche.Height }}">
+<meta property="og:image:alt" content="{{ i18n "poster_alt" site.Params | htmlUnescape }}">
+<meta name="twitter:card" content="summary">
+{{- block "head" . }}{{ end }}
+</head>
+<body>
+<a class="skip-link" href="#contenu">{{ i18n "skip" | safeHTML }}</a>
+
+<header class="wrap site-header">
+  <a class="logo" href="{{ $accueil.RelPermalink }}" aria-label="{{ i18n "home" | htmlUnescape }}">{{ site.Title }}</a>
+  <div class="site-nav">
+    <nav aria-label="{{ i18n "nav" | htmlUnescape }}">
+      <ul>
+        {{- /* Chaque entrée mène à une section de l'accueil ; hors de l'accueil, celles qui ont
+             une page dédiée (camp, rapports) mènent à cette page. */}}
+        {{- $entrees := slice
+          (dict "libelle" "nav_participer" "ancre" "etapes")
+          (dict "libelle" "nav_camp" "ancre" "camp" "page" "camp")
+          (dict "libelle" "nav_infos" "ancre" "infos")
+          (dict "libelle" "nav_rapports" "ancre" "rapports" "page" "rapports") }}
+        {{- range $entrees }}
+          {{- $href := printf "#%s" .ancre }}
+          {{- $courante := false }}
+          {{- if not $.IsHome }}
+            {{- $href = printf "%s#%s" $accueil.RelPermalink .ancre }}
+            {{- with .page }}
+              {{- $cible := site.GetPage (printf "/%s" .) }}
+              {{- $href = $cible.RelPermalink }}
+              {{- $courante = eq $ $cible }}
+            {{- end }}
+          {{- end }}
+        <li><a href="{{ $href }}"{{ if $courante }} aria-current="page"{{ end }}>{{ i18n .libelle | safeHTML }}</a></li>
+        {{- end }}
+      </ul>
+    </nav>
+    <nav aria-label="{{ i18n "lang_label" | htmlUnescape }}">
+      <ul class="lang-switch">
+        {{- range .AllTranslations }}
+        <li><a href="{{ .RelPermalink }}" hreflang="{{ .Language.Lang }}" lang="{{ .Language.Lang }}"{{ if eq .Language.Lang site.Language.Lang }} aria-current="page"{{ end }}><span aria-hidden="true">{{ upper .Language.Lang }}</span><span class="sr-only">{{ .Language.Label }}</span></a></li>
+        {{- end }}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="contenu">
+{{ block "main" . }}{{ end }}
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <h2 class="sr-only">{{ i18n "partners" | safeHTML }}</h2>
+    <ul class="partners">
+      {{- range $partenaire := hugo.Data.partenaires }}
+      {{- $lien := $partenaire.lien }}
+      {{- if reflect.IsMap $lien }}{{ $lien = index $lien site.Language.Lang }}{{ end }}
+      {{- $logo := printf "assets/partenaires/%s.webp" $partenaire.logo }}
+      {{- $dim := partial "image-dimensions.html" $logo }}
+      <li><a href="{{ $lien }}"><img src="/{{ $logo }}" width="{{ $dim.Width }}" height="{{ $dim.Height }}" alt="{{ $partenaire.nom }}" loading="lazy"></a></li>
+      {{- end }}
+    </ul>
+    <div class="footer-meta">
+      <div>
+        <address>{{ i18n "org" | safeHTML }} · {{ i18n "address" | safeHTML }} · <a href="tel:+33472560963">+33&nbsp;4&nbsp;72&nbsp;56&nbsp;09&nbsp;63</a></address>
+        <p>{{ i18n "credit" | safeHTML }}</p>
+      </div>
+      <a href="https://ffspeleo.fr">ffspeleo.fr</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

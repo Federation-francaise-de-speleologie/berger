@@ -1,0 +1,6 @@
+{{- /* Galerie de photos, contenant des {{< photo src="…" alt="…" >}}.
+     Trois colonnes si le nombre de photos (hors panoramas) est un multiple de 3, sinon deux. */ -}}
+{{- $normales := strings.Count `class="gallery__item"` .Inner -}}
+<ul class="gallery{{ if eq (mod $normales 3) 0 }} gallery--three-cols{{ end }}" aria-label="{{ i18n "gallery" | htmlUnescape }}">
+{{ .Inner }}
+</ul>

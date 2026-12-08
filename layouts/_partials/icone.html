@@ -1,0 +1,15 @@
+{{- /* Icône SVG en trait. Paramètres : nom, taille (32 par défaut). */ -}}
+{{- $traces := dict
+  "document" `<path d="M4 4h12l4 4v12H4z"/><path d="M8 12h8M8 16h5"/>`
+  "equipe" `<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5M15 15c3 0 6 1.5 6 4.5"/>`
+  "valider" `<path d="M5 12l5 5 9-10"/>`
+  "descendre" `<path d="M12 3v14M6 11l6 6 6-6M5 21h14"/>`
+  "tente" `<path d="M3 20L12 4l9 16zM12 4v16M9 20l3-5 3 5"/>`
+  "repas" `<path d="M5 11h14l-1.5 9h-11zM8 11V8a4 4 0 0 1 8 0v3"/>`
+  "douche" `<path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/>`
+  "electricite" `<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>`
+  "buvette" `<path d="M7 3h10l-1 8a4 4 0 0 1-8 0zM12 15v6M8 21h8"/>`
+  "horloge" `<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>`
+-}}
+{{- $taille := .taille | default 32 -}}
+<svg width="{{ $taille }}" height="{{ $taille }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false">{{ index $traces .nom | safeHTML }}</svg>

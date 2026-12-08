@@ -1,0 +1,9 @@
+Bricolage Grotesque — Copyright 2022 The Bricolage Grotesque Project Authors
+(https://github.com/ateliertriay/bricolage)
+Inter — Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)
+
+Ces polices sont distribuées sous licence SIL Open Font License, version 1.1 :
+https://openfontlicense.org
+
+Fichiers woff2 variables (sous-ensembles latin et latin-ext) issus de Google Fonts,
+auto-hébergés pour éviter tout appel à un service tiers.

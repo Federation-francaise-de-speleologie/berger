@@ -1,0 +1,5 @@
+# Éléments non traduits de l'accueil, dans l'ordre des listes de content/<langue>/_index.md.
+# Noms d'icônes disponibles : voir layouts/_partials/icone.html.
+icones_etapes: [document, equipe, valider, descendre]
+icones_equipements: [tente, repas, douche, electricite, buvette, horloge]
+equipement_mis_en_avant: 6  # numéro de la carte équipement affichée sur fond sombre (briefing obligatoire)

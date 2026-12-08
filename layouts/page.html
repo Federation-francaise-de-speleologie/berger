@@ -1,0 +1,16 @@
+{{- /* Pages intérieures (règles, camp, gouffre, FAQ, rapports) : bandeau titre puis contenu Markdown. */ -}}
+{{ define "main" }}
+<section class="wrap page-hero-section" aria-labelledby="titre">
+  <div class="page-hero inverse">
+    <p class="page-hero__eyebrow">{{ i18n "eyebrow" site.Params | safeHTML }}</p>
+    <h1 id="titre" class="tight">{{ .Title | safeHTML }}</h1>
+    {{- with .Params.chapo }}
+    <p class="page-hero__lead">{{ . | safeHTML }}</p>
+    {{- end }}
+  </div>
+</section>
+
+<div class="wrap page-body{{ if .Params.pleine_largeur }} page-body--wide{{ end }}">
+{{ .Content }}
+</div>
+{{ end }}
