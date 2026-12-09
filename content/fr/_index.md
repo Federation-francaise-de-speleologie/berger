@@ -4,7 +4,7 @@ title: "{nom} · {periode} · Méaudre, Vercors"
 description: "Rassemblement international de la FFS au gouffre Berger, {dates}. Camp de base à Méaudre (Vercors)."
 titre_partage: "{nom} : cet été, on descend dans le Berger"
 titre: "Cet été,<br>on descend dans le Berger."
-chapo: "Pendant trois semaines, des équipes du monde entier se relaient dans le gouffre pour l'explorer et l'entretenir. Chacune séjourne quelques jours au camp de base, le temps de sa descente."
+chapo: "Pendant trois semaines, des équipes du monde entier se relaient dans le gouffre pour l'explorer et l'entretenir. Chacun peut séjourner au camp aussi longtemps qu'il le souhaite : préciser la durée sur le formulaire d'inscription."
 bouton_etapes: "Participer"
 bouton_camp: "Le camp de base"
 chiffres:
