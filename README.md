@@ -76,8 +76,9 @@ intérieures dans les deux langues, et les photos, PDF et affiches.
 - Les personnes invitées par e-mail n'ont pas besoin de compte GitHub. Seules les personnes
   ayant les droits d'écriture sur le dépôt peuvent inviter.
 - Les pages s'éditent en Markdown brut, avec les blocs `{{< … >}}` de la partie Référence.
-- Les commentaires de `data/edition.yaml` et `data/rapports.yaml` sont perdus au premier
-  enregistrement depuis le CMS : les explications utiles sont reprises dans les formulaires.
+- Le CMS réécrit les fichiers qu'il enregistre : commentaires effacés, guillemets retirés. C'est
+  pourquoi `data/edition.yaml` et `data/rapports.yaml` n'ont pas de commentaires : leurs
+  explications sont dans ce README et dans les formulaires du CMS.
 - L'accueil (`content/*/_index.md`), `i18n/`, `hugo.toml` et les gabarits ne sont pas exposés :
   ils se modifient dans le dépôt.
 
@@ -112,8 +113,9 @@ formulaire envoyé par e-mail ne sont pas modifiées automatiquement : à relire
 
 ### Changer d'édition
 
-**Tout se passe dans un seul fichier : `data/edition.yaml`.** Il est commenté pour être modifié sans
-connaître le code. Les textes du site (accueil, règles, camp…) reprennent ses valeurs tout seuls,
+**Tout se passe dans un seul fichier : `data/edition.yaml`**, modifiable sans connaître le code
+depuis « Édition en cours » dans Pages CMS (chaque champ y est expliqué). Le fichier ne contient
+pas de commentaires : le CMS les effacerait au premier enregistrement. Les textes du site (accueil, règles, camp…) reprennent ses valeurs tout seuls,
 en français comme en anglais, dates et prix mis en forme dans la langue de la page.
 
 | Clé | Ce qu'on y met | Où ça se retrouve |
@@ -125,9 +127,24 @@ en français comme en anglais, dates et prix mis en forme dans la langue de la p
 | `lieu` | nom, commune, région, code postal, pays | badge, alternative de l'affiche, textes |
 | `prix_nuit`, `prix_forfait` | nombres, en euros | carte tarif de l'accueil, pages Camp et Règles |
 
-Dans les textes, ces valeurs s'écrivent entre accolades : `{nom}`, `{dates}`, `{periode}`, `{debut}`,
-`{fin}`, `{lieu}`, `{commune}`, `{region}`, `{ferme}`, `{prix_nuit}`, `{prix_forfait}` (exemples et rendus à la
-fin de `data/edition.yaml`). Pour mentionner la date ou le prix dans une nouvelle phrase, on écrit
+Dans les textes (`content/` et `i18n/`), ces valeurs s'écrivent entre accolades. Elles sont
+remplacées à la construction du site, dans la langue de la page (rendus pour Berger 2027) :
+
+| Emplacement      | Français                     | Anglais                    |
+|------------------|------------------------------|----------------------------|
+| `{nom}`          | Berger 2027                  | Berger 2027                |
+| `{dates}`        | du 17 juillet au 8 août 2027 | 17 July to 8 August 2027   |
+| `{periode}`      | 17 juillet – 8 août          | 17 July – 8 August         |
+| `{debut}`        | 17 juillet                   | 17 July                    |
+| `{fin}`          | 8 août 2027                  | 8 August 2027              |
+| `{lieu}`         | Méaudre, Vercors             | Méaudre, Vercors           |
+| `{commune}`      | Méaudre                      | Méaudre                    |
+| `{region}`       | Vercors                      | Vercors                    |
+| `{ferme}`        | Ferme des Prés Lauzés        | Ferme des Prés Lauzés      |
+| `{prix_nuit}`    | 5 €                          | €5                         |
+| `{prix_forfait}` | 10 €                         | €10                        |
+
+Pour mentionner la date ou le prix dans une nouvelle phrase, on écrit
 l'emplacement au lieu de la valeur : elle suivra la prochaine édition. Un emplacement mal
 orthographié (`{nmo}`) arrête la construction avec un message qui le nomme.
 
@@ -148,7 +165,9 @@ signature : `hugo.toml`, section `[params.inscription]`. L'objet du mail vient d
 
 Pour ajouter le rapport d'une édition (ex. 2027) : déposer `static/docs/rapports/B27.pdf` et sa
 couverture `static/assets/rapports/B27.webp` (360 px de large), puis ajouter une ligne **en tête**
-de `data/rapports.yaml` (avec l'identifiant Calaméo s'il existe, sinon `null`).
+de `data/rapports.yaml` (avec l'identifiant Calaméo s'il existe, sinon `null`). Depuis Pages CMS :
+déposer les deux fichiers dans les bibliothèques « Rapports (PDF) » et « Rapports (couvertures) »,
+puis ajouter l'année en tête de « Rapports » (identifiant Calaméo laissé vide s'il n'existe pas).
 
 ### Les étapes et équipements de l'accueil
 

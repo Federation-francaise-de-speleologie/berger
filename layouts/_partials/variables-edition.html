@@ -1,5 +1,5 @@
-{{- /* Valeurs que les textes peuvent insérer par un emplacement {nom}, {dates}… (liste dans
-     data/edition.yaml). Mises en forme dans la langue de la page : appeler via partialCached avec
+{{- /* Valeurs que les textes peuvent insérer par un emplacement {nom}, {dates}… (liste et
+     rendus : README, « Changer d'édition »). Mises en forme dans la langue de la page : appeler via partialCached avec
      la langue en variante (voir variables.html). */ -}}
 {{- $edition := partialCached "edition.html" "" site.Language.Lang -}}
 {{- return dict

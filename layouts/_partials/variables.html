@@ -7,6 +7,6 @@
     {{- $texte = replace $texte (printf "{%s}" $cle) (string $valeur) -}}
   {{- end -}}
   {{- $reste := findRE `\{[a-z_]+\}` $texte -}}
-  {{- if $reste }}{{ errorf "Emplacement inconnu dans un texte : %s (emplacements valides : voir la fin de data/edition.yaml)" (delimit (uniq $reste) ", ") }}{{ end -}}
+  {{- if $reste }}{{ errorf "Emplacement inconnu dans un texte : %s (emplacements valides : README, « Changer d'édition »)" (delimit (uniq $reste) ", ") }}{{ end -}}
 {{- end -}}
 {{- return $texte -}}

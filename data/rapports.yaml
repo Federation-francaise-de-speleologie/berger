@@ -1,7 +1,4 @@
-# Rapports des éditions précédentes, du plus récent au plus ancien.
-# Pour une nouvelle édition (ex. 2026) : déposer static/docs/rapports/B26.pdf et sa couverture
-# static/assets/rapports/B26.webp, puis ajouter une ligne en tête de liste.
-# calameo : identifiant de la publication sur Calaméo (null = lien vers la page du compte).
+# Rapports, du plus récent au plus ancien. Ajout d'une édition : README, « Les rapports ».
 - annee: 2025
   calameo: null
 - annee: 2024
