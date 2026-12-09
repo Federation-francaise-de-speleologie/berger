@@ -124,6 +124,7 @@ en français comme en anglais, dates et prix mis en forme dans la langue de la p
 | `nom` | « Berger 2028 » | titres d'onglet, bandeau des pages, objet du mail d'inscription, signature, textes |
 | `debut`, `fin` | dates `2028-07-15` | badge de l'accueil, données structurées pour Google, textes |
 | `affiche` | chemin dans `static/` (avec ses variantes `.webp` et `-300.webp`) | accueil, aperçu de partage |
+| `prix_inscription` | nombre, en euros | étape « Je m'inscris » de l'accueil, page Règles, données structurées pour Google |
 | `prix_nuit` | nombre, en euros | carte tarif de l'accueil, pages Camp et Règles ; le forfait d'inscription (deux nuits) en est déduit |
 
 Dans les textes (`content/` et `i18n/`), ces valeurs s'écrivent entre accolades. Elles sont
@@ -136,6 +137,7 @@ remplacées à la construction du site, dans la langue de la page (rendus pour B
 | `{periode}`      | 17 juillet – 8 août          | 17 July – 8 August         |
 | `{debut}`        | 17 juillet                   | 17 July                    |
 | `{fin}`          | 8 août 2027                  | 8 August 2027              |
+| `{prix_inscription}` | 35 €                     | €35                        |
 | `{prix_nuit}`    | 5 €                          | €5                         |
 | `{prix_forfait}` | 10 €                         | €10                        |
 

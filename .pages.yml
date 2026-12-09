@@ -67,6 +67,10 @@ content:
         label: Prix d'une nuit (€)
         description: Par personne, nombre seul. Le forfait d'inscription (deux nuits) est calculé à partir de ce prix.
         type: number
+      - name: prix_inscription
+        label: Prix de l'inscription (€)
+        description: Par personne, nombre seul. Comprend deux nuits au camp, pas les repas.
+        type: number
 
   - name: rapports
     label: Rapports

@@ -33,7 +33,7 @@ etapes:
       texte: "On descend toujours en équipe. Le groupe Facebook aide à se retrouver."
     - id: inscription
       titre: "Je m'inscris"
-      texte: "L'inscription est individuelle : demande le formulaire par e-mail."
+      texte: "L'inscription est individuelle ({prix_inscription}) : demande le formulaire par e-mail."
       texte_ferme: "Les inscriptions sont closes : le rassemblement est complet."
     - id: descente
       titre: "Je descends"
@@ -44,7 +44,7 @@ camp:
   texte: "Tu y arrives au plus tard la veille de ta descente, pour le briefing, et tu y reprends ton souffle en remontant. Le camp s'installe à la Ferme des Prés Lauzés, près de Méaudre, à deux pas de la Spéléo-Tour José Mulot&nbsp;: le lieu où les équipes se croisent et se racontent le gouffre."
   prix: "{prix_nuit}"
   prix_unite: "par personne et par nuit"
-  prix_note: "Deux nuits ({prix_forfait}) sont comprises dans l'inscription&nbsp;; les suivantes se règlent sur place. Loger au camp n'est pas obligatoire, mais vivement recommandé."
+  prix_note: "L'inscription ({prix_inscription}, repas non compris) comprend deux nuits, soit {prix_forfait}&nbsp;; les suivantes se règlent sur place. Loger au camp n'est pas obligatoire, mais vivement recommandé."
   equipements_label: "Équipements du camp"
   equipements:
     - id: tentes
@@ -52,7 +52,7 @@ camp:
       texte: "Chacun apporte son hébergement."
     - id: repas
       titre: "Repas du soir"
-      texte: "Un vrai repas, préparé chaque soir par l'équipe de bénévoles."
+      texte: "Un vrai repas, préparé chaque soir par l'équipe de bénévoles. Non compris dans l'inscription."
     - id: douches
       titre: "Douches chaudes"
       texte: "Eau courante, toilettes sèches, espace vaisselle."

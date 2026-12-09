@@ -8,10 +8,10 @@ As in previous years, base camp is set up at the [Ferme des Prés Lauzés](https
 
 You camp in a tent or a campervan. You'll find running water, dry toilets, hot showers, electricity, a washing-up area, a bar and sheltered spaces to get together. No neighbours, apart from the farm animals!
 
-Every evening, the volunteer team serves a quality meal, unanimously praised at previous editions!
+Every evening, the volunteer team serves a quality meal, unanimously praised at previous editions! Meals are not included in the registration fee.
 
 {{< chiffres >}}
-{{< chiffre libelle="Price" valeur="{prix_nuit} per person per night" note="Two nights included in the registration fee, further nights paid on site" >}}
+{{< chiffre libelle="Price" valeur="{prix_nuit} per person per night" note="Two nights included in the registration fee ({prix_inscription}, meals not included), further nights paid on site" >}}
 {{< chiffre libelle="Accommodation" valeur="Tents and campervans" note="Bring your own" >}}
 {{< chiffre libelle="Location" valeur="45°08′24″&nbsp;N · 5°31′00″&nbsp;E" note="Hamlet of Cochet, Méaudre" >}}
 {{< /chiffres >}}

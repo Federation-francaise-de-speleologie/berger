@@ -1,5 +1,5 @@
 {{- /* Faits de l'édition en cours (data/edition.yaml), dates mises en forme dans la langue de la page.
-     Renvoie : nom, affiche, inscriptions_ouvertes (booléen), prix_nuit et prix_forfait (nombres, en euros ; le forfait couvre les deux nuits comprises dans l'inscription, il est déduit du prix de la nuit),
+     Renvoie : nom, affiche, inscriptions_ouvertes (booléen), prix_inscription, prix_nuit et prix_forfait (nombres, en euros ; le forfait couvre les deux nuits comprises dans l'inscription, il est déduit du prix de la nuit),
      debut_iso / fin_iso (2027-07-17), debut_court / fin_court (« 17 juillet »), fin_longue (« 8 août 2027 »). */ -}}
 {{- $edition := hugo.Data.edition -}}
 {{- $debut := time.AsTime $edition.debut -}}
@@ -9,6 +9,7 @@
   "nom" $edition.nom
   "affiche" $edition.affiche
   "inscriptions_ouvertes" $edition.inscriptions_ouvertes
+  "prix_inscription" $edition.prix_inscription
   "prix_nuit" $edition.prix_nuit
   "prix_forfait" (mul 2 $edition.prix_nuit)
   "debut_iso" ($debut.Format "2006-01-02")

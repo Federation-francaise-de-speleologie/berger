@@ -16,6 +16,8 @@
   "eventAttendanceMode" "https://schema.org/OfflineEventAttendanceMode"
   "location" (dict "@type" "Place" "name" $lieu.nom
     "address" (dict "@type" "PostalAddress" "addressLocality" $lieu.commune "postalCode" $lieu.codePostal "addressCountry" $lieu.pays))
+  "offers" (dict "@type" "Offer" "price" $edition.prix_inscription "priceCurrency" "EUR" "url" .Permalink
+    "availability" (cond $edition.inscriptions_ouvertes "https://schema.org/InStock" "https://schema.org/SoldOut"))
   "organizer" (dict "@type" "Organization" "name" "Fédération Française de Spéléologie et de Canyon" "url" "https://ffspeleo.fr")
 -}}
 <script type="application/ld+json">

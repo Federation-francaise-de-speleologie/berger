@@ -33,7 +33,7 @@ etapes:
       texte: "We always go down as a team. The Facebook group helps people team up."
     - id: inscription
       titre: "I register"
-      texte: "Registration is individual: request the form by email."
+      texte: "Registration is individual ({prix_inscription}): request the form by email."
       texte_ferme: "Registration is closed: the gathering is full."
     - id: descente
       titre: "I go down"
@@ -44,7 +44,7 @@ camp:
   texte: "You arrive the day before your descent at the latest, for the briefing, and catch your breath there once you're back up. The camp is set up at the Ferme des Prés Lauzés, near Méaudre, a stone's throw from the José Mulot Spéléo-Tour: the place where teams cross paths and swap stories of the cave."
   prix: "{prix_nuit}"
   prix_unite: "per person per night"
-  prix_note: "Two nights ({prix_forfait}) are included in the registration fee; any further nights are paid on site. Staying at the camp is not compulsory, but strongly recommended."
+  prix_note: "The registration fee ({prix_inscription}, meals not included) covers two nights, worth {prix_forfait}; any further nights are paid on site. Staying at the camp is not compulsory, but strongly recommended."
   equipements_label: "Camp facilities"
   equipements:
     - id: tentes
@@ -52,7 +52,7 @@ camp:
       texte: "Everyone brings their own accommodation."
     - id: repas
       titre: "Evening meal"
-      texte: "A proper meal, cooked every evening by the volunteer team."
+      texte: "A proper meal, cooked every evening by the volunteer team. Not included in the registration fee."
     - id: douches
       titre: "Hot showers"
       texte: "Running water, dry toilets, washing-up area."

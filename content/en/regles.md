@@ -20,7 +20,7 @@ We also strongly recommend that you plan to stay at least five days: good weathe
 
 The {nom} international camp is not a weekend “one shot”. It is first and foremost a place for meeting and exchange, and base camp is set up for exactly that. Other caves are rigged so you can spend several days caving. Festivities such as “Petzl Day”, a meeting with the “Anciens” (the old-timers) and shared meals every evening are organised for you. Base camp residents get free, unlimited access to the José Mulot Spéléo-Tour.
 
-The registration fee includes two nights at the camp ({prix_forfait}), to encourage you to stay there; further nights are paid on site, at {prix_nuit} per person. If you do decide to stay elsewhere, this amount will be considered your “generous and voluntary contribution” to running the site!
+The registration fee is {prix_inscription}, meals not included. It covers two nights at the camp, worth {prix_forfait}, to encourage you to stay there; further nights are paid on site, at {prix_nuit} per person. If you do decide to stay elsewhere, that share will be considered your “generous and voluntary contribution” to running the site!
 
 One last point, to be perfectly clear: no refund will be given if you cancel. No point asking… thank you!
 

@@ -8,10 +8,10 @@ Comme les années précédentes, le camp de base s'installe à la [Ferme des Pr�
 
 On y campe sous tente ou en camping-car. Tu y trouveras l'eau courante, des toilettes sèches, des douches chaudes, l'électricité, un espace vaisselle, une buvette et des espaces conviviaux abrités. Pas d'autres voisins que les animaux de la ferme&nbsp;!
 
-Chaque soir, l'équipe de bénévoles te prépare un repas de qualité, unanimement salué lors des éditions précédentes&nbsp;!
+Chaque soir, l'équipe de bénévoles te prépare un repas de qualité, unanimement salué lors des éditions précédentes&nbsp;! Les repas ne sont pas compris dans l'inscription.
 
 {{< chiffres >}}
-{{< chiffre libelle="Tarif" valeur="{prix_nuit} par personne et par nuit" note="Deux nuits comprises dans l'inscription, les suivantes sur place" >}}
+{{< chiffre libelle="Tarif" valeur="{prix_nuit} par personne et par nuit" note="Deux nuits comprises dans l'inscription ({prix_inscription}, repas non compris), les suivantes sur place" >}}
 {{< chiffre libelle="Hébergement" valeur="Tentes et camping-cars" note="Chacun vient avec le sien" >}}
 {{< chiffre libelle="Emplacement" valeur="45°08′24″&nbsp;N · 5°31′00″&nbsp;E" note="Lieu-dit Cochet, Méaudre" >}}
 {{< /chiffres >}}

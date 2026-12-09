@@ -20,7 +20,7 @@ Enfin, nous te conseillons vivement de rester au moins cinq jours&nbsp;: la mét
 
 Le camp international {nom} n'est pas une sortie «&nbsp;one shot&nbsp;» d'un week-end. C'est d'abord un lieu de rencontres et d'échanges, et le camp de base est aménagé pour cela. D'autres cavités sont équipées pour t'occuper plusieurs jours. Des festivités, comme «&nbsp;la journée Petzl&nbsp;», la rencontre avec les Anciens ou les repas pris en commun chaque soir, sont organisées pour toi. Les résidents du camp de base ont un accès gratuit et permanent à la Spéléo-Tour José Mulot.
 
-Le prix de l'inscription inclut deux nuits au camp ({prix_forfait}), pour t'inciter à y séjourner&nbsp;; les nuits suivantes se règlent sur place, à {prix_nuit} par personne. Si tu décides malgré tout de t'installer ailleurs, cette somme sera considérée comme ta «&nbsp;contribution généreuse et volontaire&nbsp;» au fonctionnement du site&nbsp;!
+L'inscription coûte {prix_inscription}, repas non compris. Ce prix inclut deux nuits au camp, soit {prix_forfait}, pour t'inciter à y séjourner&nbsp;; les nuits suivantes se règlent sur place, à {prix_nuit} par personne. Si tu décides malgré tout de t'installer ailleurs, cette part sera considérée comme ta «&nbsp;contribution généreuse et volontaire&nbsp;» au fonctionnement du site&nbsp;!
 
 Dernier point, soyons clairs&nbsp;: en cas d'annulation de ta part, aucun remboursement n'est possible. Inutile de le demander… merci&nbsp;!
 
