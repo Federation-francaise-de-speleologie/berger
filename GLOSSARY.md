@@ -2,7 +2,7 @@
 
 Vocabulaire du domaine du site du camp Berger. Les revues d'architecture et le code réutilisent ces termes.
 
-**Édition** : un rassemblement annuel au gouffre Berger, défini par ses dates, son lieu et son affiche (ex. Berger 2027). Elle change chaque année ; l'organisation (FFS, adresse) reste stable d'une édition à l'autre.
+**Édition** : un rassemblement annuel au gouffre Berger, défini par ses dates, son affiche et ses tarifs (ex. Berger 2027). Elle change chaque année ; l'organisation (FFS, adresse) et le camp de base restent stables d'une édition à l'autre.
 
 **Étape** : une des quatre étapes pour participer, affichées sur l'accueil (règles, équipe, inscription, descente). Chaque étape a un identifiant, une icône et un lien communs aux deux langues, et des textes propres à chaque langue.
 

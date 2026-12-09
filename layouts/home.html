@@ -1,5 +1,5 @@
 {{- /* Page d'accueil. Les textes viennent de content/<langue>/_index.md, les éléments non traduits
-     (icônes, liens des étapes) de data/accueil.yaml, joints par id, l'édition (nom, dates, lieu, tarifs, état des inscriptions) de data/edition.yaml. */ -}}
+     (icônes, liens des étapes) de data/accueil.yaml, joints par id, l'édition (nom, dates, tarifs, état des inscriptions) de data/edition.yaml, le lieu de hugo.toml. */ -}}
 {{ define "head" }}
 {{ partial "json-ld-edition.html" . }}{{ end }}
 
@@ -15,7 +15,7 @@
   <div class="hero inverse">
     <img class="hero__deco" src="/assets/logo-berger.svg" width="200" height="196" alt="" aria-hidden="true">
     <div class="hero__text">
-      <p class="badge"><time datetime="{{ $edition.debut_iso }}">{{ $edition.debut_court }}</time> {{ $fleche }}<span class="sr-only">{{ partial "texte.html" (i18n "date_to") }}</span> <time datetime="{{ $edition.fin_iso }}">{{ $edition.fin_longue }}</time> · {{ $edition.lieu.texte }}</p>
+      <p class="badge"><time datetime="{{ $edition.debut_iso }}">{{ $edition.debut_court }}</time> {{ $fleche }}<span class="sr-only">{{ partial "texte.html" (i18n "date_to") }}</span> <time datetime="{{ $edition.fin_iso }}">{{ $edition.fin_longue }}</time> · {{ site.Params.lieu.commune }}, {{ site.Params.lieu.region }}</p>
       <h1 id="titre" class="tight">{{ partial "texte.html" $textes.titre }}</h1>
       <p class="hero__lead">{{ partial "texte.html" $textes.chapo }}</p>
       <div class="actions">

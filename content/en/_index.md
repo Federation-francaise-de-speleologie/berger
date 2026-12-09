@@ -1,7 +1,7 @@
 ---
 # Page d'accueil : tous les textes sont ci-dessous, la mise en page est dans layouts/home.html
-title: "{nom} · {periode} · {lieu}"
-description: "The French Federation of Speleology's international gathering at the Gouffre Berger, {dates}. Base camp in {commune} ({region}, France)."
+title: "{nom} · {periode} · Méaudre, Vercors"
+description: "The French Federation of Speleology's international gathering at the Gouffre Berger, {dates}. Base camp in Méaudre (Vercors, France)."
 titre_partage: "{nom}: this summer, we're going down the Berger"
 titre: "This summer,<br>we're going down the Berger."
 chapo: "For three weeks, teams from all over the world take turns in the cave to explore it and look after it. Each team stays at base camp for a few days, just long enough for its descent."
@@ -41,7 +41,7 @@ etapes:
 camp:
   surtitre: "Base camp"
   titre: "Your base for the time of your descent"
-  texte: "You arrive the day before your descent at the latest, for the briefing, and catch your breath there once you're back up. The camp is set up at the {ferme}, near {commune}, a stone's throw from the José Mulot Spéléo-Tour: the place where teams cross paths and swap stories of the cave."
+  texte: "You arrive the day before your descent at the latest, for the briefing, and catch your breath there once you're back up. The camp is set up at the Ferme des Prés Lauzés, near Méaudre, a stone's throw from the José Mulot Spéléo-Tour: the place where teams cross paths and swap stories of the cave."
   prix: "{prix_nuit}"
   prix_unite: "per person per night"
   prix_note: "Two nights ({prix_forfait}) are included in the registration fee; any further nights are paid on site. Staying at the camp is not compulsory, but strongly recommended."

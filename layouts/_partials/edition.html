@@ -1,19 +1,16 @@
 {{- /* Faits de l'édition en cours (data/edition.yaml), dates mises en forme dans la langue de la page.
-     Renvoie : nom, affiche, inscriptions_ouvertes (booléen), prix_nuit et prix_forfait (nombres, en euros), lieu (nom, commune, region, code_postal, pays,
-     texte « Méaudre, Vercors »),
+     Renvoie : nom, affiche, inscriptions_ouvertes (booléen), prix_nuit et prix_forfait (nombres, en euros ; le forfait couvre les deux nuits comprises dans l'inscription, il est déduit du prix de la nuit),
      debut_iso / fin_iso (2027-07-17), debut_court / fin_court (« 17 juillet »), fin_longue (« 8 août 2027 »). */ -}}
 {{- $edition := hugo.Data.edition -}}
 {{- $debut := time.AsTime $edition.debut -}}
 {{- $fin := time.AsTime $edition.fin -}}
 {{- if ne (printf "%T" $edition.inscriptions_ouvertes) "bool" }}{{ errorf "data/edition.yaml : « inscriptions_ouvertes » doit valoir true ou false (trouvé : %v)" $edition.inscriptions_ouvertes }}{{ end -}}
-{{- $lieu := merge $edition.lieu (dict "texte" (printf "%s, %s" $edition.lieu.commune $edition.lieu.region)) -}}
 {{- return dict
   "nom" $edition.nom
   "affiche" $edition.affiche
   "inscriptions_ouvertes" $edition.inscriptions_ouvertes
   "prix_nuit" $edition.prix_nuit
-  "prix_forfait" $edition.prix_forfait
-  "lieu" $lieu
+  "prix_forfait" (mul 2 $edition.prix_nuit)
   "debut_iso" ($debut.Format "2006-01-02")
   "fin_iso" ($fin.Format "2006-01-02")
   "debut_court" (time.Format "2 January" $debut)

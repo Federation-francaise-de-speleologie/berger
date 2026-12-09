@@ -1,10 +1,10 @@
 ---
 title: "Base camp"
-description: "{nom} base camp at the {ferme} near {commune}: facilities, price, access and photos."
-chapo: "At the {ferme} near {commune}, a stone's throw from the José Mulot Spéléo-Tour."
+description: "{nom} base camp at the Ferme des Prés Lauzés near Méaudre: facilities, price, access and photos."
+chapo: "At the Ferme des Prés Lauzés near Méaudre, a stone's throw from the José Mulot Spéléo-Tour."
 ---
 
-As in previous years, base camp is set up at the [{ferme}](https://fermedespreslauzes.net/), near {commune}, a stone's throw from the José Mulot Spéléo-Tour.
+As in previous years, base camp is set up at the [Ferme des Prés Lauzés](https://fermedespreslauzes.net/), near Méaudre, a stone's throw from the José Mulot Spéléo-Tour.
 
 You camp in a tent or a campervan. You'll find running water, dry toilets, hot showers, electricity, a washing-up area, a bar and sheltered spaces to get together. No neighbours, apart from the farm animals!
 
@@ -13,7 +13,7 @@ Every evening, the volunteer team serves a quality meal, unanimously praised at 
 {{< chiffres >}}
 {{< chiffre libelle="Price" valeur="{prix_nuit} per person per night" note="Two nights included in the registration fee, further nights paid on site" >}}
 {{< chiffre libelle="Accommodation" valeur="Tents and campervans" note="Bring your own" >}}
-{{< chiffre libelle="Location" valeur="45°08′24″&nbsp;N · 5°31′00″&nbsp;E" note="Hamlet of Cochet, {commune}" >}}
+{{< chiffre libelle="Location" valeur="45°08′24″&nbsp;N · 5°31′00″&nbsp;E" note="Hamlet of Cochet, Méaudre" >}}
 {{< /chiffres >}}
 
 {{< encadre titre="important" >}}

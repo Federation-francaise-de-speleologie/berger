@@ -63,22 +63,9 @@ content:
         description: Chemin dans static/, sans barre au début (ex. assets/affiche-berger-2028.jpg). Déposer à côté les variantes .webp et -300.webp (bibliothèque « Affiches »).
         type: string
         required: true
-      - name: lieu
-        label: Lieu
-        type: object
-        fields:
-          - { name: nom, label: Nom du lieu, type: string }
-          - { name: commune, label: Commune, type: string }
-          - { name: region, label: Région, type: string }
-          - { name: code_postal, label: Code postal, type: string }
-          - { name: pays, label: Code pays, description: Deux lettres, ex. FR, type: string }
       - name: prix_nuit
         label: Prix d'une nuit (€)
-        description: Par personne, nombre seul.
-        type: number
-      - name: prix_forfait
-        label: Prix du forfait (€)
-        description: Les deux nuits comprises dans l'inscription, nombre seul.
+        description: Par personne, nombre seul. Le forfait d'inscription (deux nuits) est calculé à partir de ce prix.
         type: number
 
   - name: rapports

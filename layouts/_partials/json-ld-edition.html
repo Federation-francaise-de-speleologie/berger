@@ -1,6 +1,7 @@
 {{- /* Données structurées schema.org (Event) de l'édition en cours, pour le <head> de l'accueil.
-     Contexte : la page d'accueil (description, adresse). Les faits viennent du partial edition.html. */ -}}
+     Contexte : la page d'accueil (description, adresse). Les faits viennent du partial edition.html, le lieu de hugo.toml (params.lieu). */ -}}
 {{- $edition := partialCached "edition.html" "" site.Language.Lang -}}
+{{- $lieu := site.Params.lieu -}}
 {{- $evenement := dict
   "@context" "https://schema.org"
   "@type" "Event"
@@ -13,8 +14,8 @@
   "endDate" $edition.fin_iso
   "eventStatus" "https://schema.org/EventScheduled"
   "eventAttendanceMode" "https://schema.org/OfflineEventAttendanceMode"
-  "location" (dict "@type" "Place" "name" $edition.lieu.nom
-    "address" (dict "@type" "PostalAddress" "addressLocality" $edition.lieu.commune "postalCode" $edition.lieu.code_postal "addressCountry" $edition.lieu.pays))
+  "location" (dict "@type" "Place" "name" $lieu.nom
+    "address" (dict "@type" "PostalAddress" "addressLocality" $lieu.commune "postalCode" $lieu.codePostal "addressCountry" $lieu.pays))
   "organizer" (dict "@type" "Organization" "name" "Fédération Française de Spéléologie et de Canyon" "url" "https://ffspeleo.fr")
 -}}
 <script type="application/ld+json">

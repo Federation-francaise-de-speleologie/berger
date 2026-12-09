@@ -124,8 +124,7 @@ en français comme en anglais, dates et prix mis en forme dans la langue de la p
 | `nom` | « Berger 2028 » | titres d'onglet, bandeau des pages, objet du mail d'inscription, signature, textes |
 | `debut`, `fin` | dates `2028-07-15` | badge de l'accueil, données structurées pour Google, textes |
 | `affiche` | chemin dans `static/` (avec ses variantes `.webp` et `-300.webp`) | accueil, aperçu de partage |
-| `lieu` | nom, commune, région, code postal, pays | badge, alternative de l'affiche, textes |
-| `prix_nuit`, `prix_forfait` | nombres, en euros | carte tarif de l'accueil, pages Camp et Règles |
+| `prix_nuit` | nombre, en euros | carte tarif de l'accueil, pages Camp et Règles ; le forfait d'inscription (deux nuits) en est déduit |
 
 Dans les textes (`content/` et `i18n/`), ces valeurs s'écrivent entre accolades. Elles sont
 remplacées à la construction du site, dans la langue de la page (rendus pour Berger 2027) :
@@ -137,16 +136,18 @@ remplacées à la construction du site, dans la langue de la page (rendus pour B
 | `{periode}`      | 17 juillet – 8 août          | 17 July – 8 August         |
 | `{debut}`        | 17 juillet                   | 17 July                    |
 | `{fin}`          | 8 août 2027                  | 8 August 2027              |
-| `{lieu}`         | Méaudre, Vercors             | Méaudre, Vercors           |
-| `{commune}`      | Méaudre                      | Méaudre                    |
-| `{region}`       | Vercors                      | Vercors                    |
-| `{ferme}`        | Ferme des Prés Lauzés        | Ferme des Prés Lauzés      |
 | `{prix_nuit}`    | 5 €                          | €5                         |
 | `{prix_forfait}` | 10 €                         | €10                        |
 
 Pour mentionner la date ou le prix dans une nouvelle phrase, on écrit
 l'emplacement au lieu de la valeur : elle suivra la prochaine édition. Un emplacement mal
 orthographié (`{nmo}`) arrête la construction avec un message qui le nomme.
+
+Le lieu du camp de base (Ferme des Prés Lauzés, Méaudre, Vercors) ne fait pas partie de l'édition :
+il est le même chaque année et s'écrit en toutes lettres dans les textes, avec l'adresse, la carte
+et le site de la ferme. Le badge de l'accueil et les données structurées le lisent dans `hugo.toml`
+(`[params.lieu]`). S'il changeait un jour, il faudrait reprendre ce bloc, les pages Camp et
+Gouffre, l'accueil, `poster_alt` dans `i18n/` et les partenaires (`data/partenaires.yaml`).
 
 Ce qui reste à relire à la main chaque année, parce que ce sont des phrases et non des valeurs :
 

@@ -5,11 +5,4 @@ nom: "Berger 2027"
 debut: "2027-07-17"
 fin: "2027-08-08"
 affiche: "assets/affiche-berger-2027.jpg"
-lieu:
-  nom: "Ferme des Prés Lauzés"
-  commune: "Méaudre"
-  region: "Vercors"
-  code_postal: "38112"
-  pays: "FR"
 prix_nuit: 5
-prix_forfait: 10

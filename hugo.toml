@@ -16,13 +16,20 @@ disableDefaultLanguageRedirect = true  # pas de page /fr/ qui redirige vers /
   min = "0.156.0"  # hugo.Data (0.156) ; gabarits layouts/_partials et layouts/_shortcodes (0.146)
 
 # --- Réglages communs -------------------------------------------------------------------------
-# L'édition en cours (nom, dates, lieu, affiche) est dans data/edition.yaml.
+# L'édition en cours (nom, dates, affiche, tarifs) est dans data/edition.yaml.
 [params]
   rapportsAccueil = 5  # rapports récents affichés en tuile sur l'accueil
 
 [params.inscription]
   mail = "r.limagne@gmail.com"  # destinataire des demandes de formulaire d'inscription
   nom = "Rémy Limagne"          # signature des pages
+
+[params.lieu]  # camp de base, le même chaque année : badge de l'accueil et données structurées
+  nom = "Ferme des Prés Lauzés"
+  commune = "Méaudre"
+  region = "Vercors"
+  codePostal = "38112"
+  pays = "FR"
 
 [params.liens]  # adresses externes communes à toutes les langues
   facebook = "https://www.facebook.com/groups/816551028409538/"
