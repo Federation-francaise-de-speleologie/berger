@@ -1,0 +1,130 @@
+# Configuration de Pages CMS (https://pagescms.org/docs/) : ce que l'interface d'édition permet
+# de modifier. Chaque enregistrement dans le CMS est un commit sur le dépôt, que Cloudflare Pages
+# déploie ensuite automatiquement.
+#
+# Volontairement absents : l'accueil (content/*/_index.md, textes structurés liés à
+# data/accueil.yaml), i18n/, hugo.toml et les gabarits. Ils se modifient dans le dépôt.
+
+settings:
+  content:
+    merge: true  # conserve les clés du front matter qui ne sont pas décrites ci-dessous
+
+media:
+  - name: photos
+    label: Photos des pages
+    input: static/assets/photos
+    output: /assets/photos
+    extensions: [webp]
+  - name: rapports-pdf
+    label: Rapports (PDF)
+    input: static/docs/rapports
+    output: /docs/rapports
+    extensions: [pdf]
+  - name: rapports-couvertures
+    label: Rapports (couvertures)
+    input: static/assets/rapports
+    output: /assets/rapports
+    extensions: [webp]
+  - name: affiches
+    label: Affiches
+    input: static/assets
+    output: /assets
+    extensions: [jpg, webp]
+
+content:
+  - name: edition
+    label: Édition en cours
+    type: file
+    path: data/edition.yaml
+    fields:
+      - name: inscriptions_ouvertes
+        label: Inscriptions ouvertes
+        description: Décocher quand le rassemblement est complet. Le bouton d'inscription est remplacé par un message « complet » sur tout le site.
+        type: boolean
+      - name: nom
+        label: Nom de l'édition
+        description: Par exemple « Berger 2028 ».
+        type: string
+        required: true
+      - name: debut
+        label: Premier jour
+        description: Au format année-mois-jour, par exemple 2028-07-15.
+        type: string
+        required: true
+        pattern: ^\d{4}-\d{2}-\d{2}$
+      - name: fin
+        label: Dernier jour
+        description: Au format année-mois-jour.
+        type: string
+        required: true
+        pattern: ^\d{4}-\d{2}-\d{2}$
+      - name: affiche
+        label: Affiche
+        description: Chemin dans static/, sans barre au début (ex. assets/affiche-berger-2028.jpg). Déposer à côté les variantes .webp et -300.webp (bibliothèque « Affiches »).
+        type: string
+        required: true
+      - name: lieu
+        label: Lieu
+        type: object
+        fields:
+          - { name: nom, label: Nom du lieu, type: string }
+          - { name: commune, label: Commune, type: string }
+          - { name: region, label: Région, type: string }
+          - { name: code_postal, label: Code postal, type: string }
+          - { name: pays, label: Code pays, description: Deux lettres, ex. FR, type: string }
+      - name: prix_nuit
+        label: Prix d'une nuit (€)
+        description: Par personne, nombre seul.
+        type: number
+      - name: prix_forfait
+        label: Prix du forfait (€)
+        description: Les deux nuits comprises dans l'inscription, nombre seul.
+        type: number
+
+  - name: rapports
+    label: Rapports
+    type: file
+    path: data/rapports.yaml
+    list: true
+    fields:
+      - name: annee
+        label: Année
+        description: Déposer d'abord B<2 derniers chiffres>.pdf (bibliothèque « Rapports (PDF) ») et sa couverture .webp de 360 px (bibliothèque « Rapports (couvertures) »). Le plus récent en premier.
+        type: number
+        required: true
+      - name: calameo
+        label: Identifiant Calaméo
+        description: Laisser vide s'il n'existe pas.
+        type: string
+
+  - name: pages-fr
+    label: Pages (français)
+    type: collection
+    path: content/fr
+    exclude: [_index.md]
+    operations: false  # les pages sont liées au menu : ni création, ni renommage, ni suppression
+    fields: &champs-page
+      - name: title
+        label: Titre
+        type: string
+        required: true
+      - name: description
+        label: Description pour les moteurs de recherche
+        type: text
+      - name: chapo
+        label: Chapô
+        type: text
+      - name: body
+        label: Contenu
+        description: Markdown et blocs {{< … >}} décrits dans le README (partie Référence).
+        type: code
+        options:
+          format: markdown
+
+  - name: pages-en
+    label: Pages (English)
+    type: collection
+    path: content/en
+    exclude: [_index.md]
+    operations: false
+    fields: *champs-page

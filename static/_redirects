@@ -1,0 +1,33 @@
+# Cloudflare Pages : anciennes adresses de berger.ffspeleo.fr -> nouvelles pages (redirections permanentes).
+# Format : source destination code. La première règle qui correspond l'emporte : les fichiers
+# précis avant les règles génériques. Pas d'expressions régulières : :segment et :fichier
+# correspondent à n'importe quel segment d'adresse (pas seulement une année ou un B??.pdf).
+# Doc : developers.cloudflare.com/pages/configuration/redirects/
+
+# Fichiers déplacés
+/img/Berger_et_autres_cavites_alentour.pdf  /docs/Berger_et_autres_cavites_alentour.pdf  301
+/infos/Berger_plan_2023.pdf                 /docs/Berger_plan_2023.pdf                 301
+/infos/planB.jpg                            /docs/Berger_plan_HD.jpg                   301
+/faq/faq-B25-fr.pdf                         /docs/faq-B25-fr.pdf                       301
+/faq/faq-B25-en.pdf                         /docs/faq-B25-en.pdf                       301
+/img/:fichier                               /docs/rapports/:fichier                    301
+
+# Règles (avec ou sans année, avec ou sans barre finale)
+/regles/regles_fr          /regles/     301
+/regles/regles_fr/         /regles/     301
+/regles/regles_fr/:segment   /regles/     301
+/regles/regles_fr/:segment/  /regles/     301
+/regles/regles_en          /en/regles/  301
+/regles/regles_en/         /en/regles/  301
+/regles/regles_en/:segment   /en/regles/  301
+/regles/regles_en/:segment/  /en/regles/  301
+
+# Camp, infos, FAQ des éditions annuelles
+/camp/:segment    /camp/     301
+/camp/:segment/   /camp/     301
+/infos          /gouffre/  301
+/infos/         /gouffre/  301
+/infos/:segment   /gouffre/  301
+/infos/:segment/  /gouffre/  301
+/faq/:segment     /faq/      301
+/faq/:segment/    /faq/      301

@@ -1,5 +1,6 @@
 # Configuration Hugo du site Berger — https://gohugo.io/
-# Construire le site : `hugo --cleanDestinationDir` (résultat dans public/, à envoyer par FTP).
+# Construire le site : `hugo --cleanDestinationDir` (résultat dans public/). En ligne, Cloudflare Pages
+# reconstruit et publie le site à chaque envoi (push) sur main (voir README).
 # Prévisualiser : `hugo server --renderToMemory` puis http://localhost:1313
 
 baseURL = "https://berger.ffspeleo.fr/"

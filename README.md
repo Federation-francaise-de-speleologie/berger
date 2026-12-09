@@ -4,14 +4,18 @@ Site du rassemblement international FFS au gouffre Berger. Il remplace l'ancien 
 berger.ffspeleo.fr et ses déclinaisons annuelles (berger2024/2025/2026.ffspeleo.fr).
 
 Le site est construit avec [Hugo](https://gohugo.io/), un générateur de site statique : on écrit
-les textes en Markdown, Hugo produit des pages HTML dans `public/`, et c'est ce dossier qu'on
-envoie par FTP. Le serveur ne reçoit que du HTML, du CSS, des images et des PDF.
+les textes en Markdown, Hugo produit des pages HTML dans `public/`, et c'est ce dossier qui est
+publié. Le serveur ne reçoit que du HTML, du CSS, des images et des PDF.
+
+Le site est hébergé sur **Cloudflare Pages**, relié au dépôt GitHub : chaque envoi (push) sur
+`main` reconstruit et publie le site tout seul. Les textes simples peuvent aussi être modifiés sans
+toucher au code, depuis **Pages CMS** (voir plus bas).
 
 Ce fichier a trois parties :
 
 1. [Lancer le site et le déployer](#1-lancer-le-site-et-le-déployer) : le strict nécessaire.
 2. [Faire vivre le site](#2-faire-vivre-le-site) : fermer les inscriptions, changer d'édition.
-3. [Référence](#3-référence) : pages, arborescence, blocs de contenu.
+3. [Référence](#3-référence) : pages, arborescence, blocs de contenu, hébergement.
 
 ---
 
@@ -47,16 +51,35 @@ voulu, rien n'est publié à moitié.
 
 ### Déployer
 
-Envoyer par FTP **le contenu du dossier `public/`** à la racine du site, construit avec la
-commande ci-dessus (jamais une copie laissée par `hugo server`).
+Rien à faire à la main : **pousser sur `main`** suffit. Cloudflare Pages construit le site avec
+`hugo` (version fixée par la variable `HUGO_VERSION` du projet Cloudflare) et le publie sur
+https://berger.ffspeleo.fr en une ou deux minutes. Si la construction échoue (par exemple un
+emplacement `{nmo}` mal orthographié), l'ancienne version reste en ligne et l'erreur est visible
+dans l'onglet *Deployments* du projet.
 
-- Le fichier `.htaccess` est caché (son nom commence par un point) : afficher les fichiers
-  cachés dans le client FTP et vérifier qu'il est bien envoyé. Sans lui, les anciennes adresses
-  ne sont plus redirigées (301 vers les nouvelles pages : `/regles/regles_fr/2026` → `/regles/`,
-  `/camp/2026` → `/camp/`, `/infos/2026` → `/gouffre/`, `/faq/2026` → `/faq/`,
-  `/img/B25.pdf` → `/docs/rapports/B25.pdf`, etc.).
-- Le dossier `docs/` pèse environ 100 Mo (rapports PDF) : il ne change presque jamais, inutile
-  de le renvoyer à chaque mise à jour.
+- Chaque autre branche reçoit sa propre adresse de prévisualisation
+  (`<branche>.<projet>.pages.dev`) : pratique pour faire relire avant de fusionner.
+- Les anciennes adresses sont redirigées par `static/_redirects` (301 vers les nouvelles pages :
+  `/regles/regles_fr/2026` → `/regles/`, `/camp/2026` → `/camp/`, `/infos/2026` → `/gouffre/`,
+  `/faq/2026` → `/faq/`, `/img/B25.pdf` → `/docs/rapports/B25.pdf`, etc.). La durée de cache
+  des fichiers est dans `static/_headers`.
+- Limites du plan gratuit à garder en tête : 25 Mo par fichier (un rapport PDF plus lourd doit
+  être compressé), 20 000 fichiers, 500 constructions par mois.
+
+### Modifier depuis Pages CMS
+
+[Pages CMS](https://app.pagescms.org) donne une interface de formulaires sur le dépôt : chaque
+enregistrement est un commit sur `main`, donc une publication. Ce qu'on peut y modifier est
+décrit dans `.pages.yml` : l'édition en cours (`data/edition.yaml`), les rapports, les pages
+intérieures dans les deux langues, et les photos, PDF et affiches.
+
+- Les personnes invitées par e-mail n'ont pas besoin de compte GitHub. Seules les personnes
+  ayant les droits d'écriture sur le dépôt peuvent inviter.
+- Les pages s'éditent en Markdown brut, avec les blocs `{{< … >}}` de la partie Référence.
+- Les commentaires de `data/edition.yaml` et `data/rapports.yaml` sont perdus au premier
+  enregistrement depuis le CMS : les explications utiles sont reprises dans les formulaires.
+- L'accueil (`content/*/_index.md`), `i18n/`, `hugo.toml` et les gabarits ne sont pas exposés :
+  ils se modifient dans le dépôt.
 
 ---
 
@@ -76,7 +99,8 @@ par
 inscriptions_ouvertes: false
 ```
 
-(rien d'autre à changer), puis reconstruire et envoyer le site. Sur toutes les
+(rien d'autre à changer), puis enregistrer : le site est republié tout seul. Dans Pages CMS,
+c'est la case « Inscriptions ouvertes » de « Édition en cours ». Sur toutes les
 pages, en français comme en anglais, le bouton « Demander le formulaire d'inscription » est
 remplacé par « Les inscriptions sont closes : le rassemblement est complet », et le titre de l'étape
 « Je m'inscris » n'est plus un lien. Pour rouvrir, remettre `true`. Toute autre valeur (par exemple
@@ -183,9 +207,10 @@ layouts/            gabarits HTML : baseof.html (squelette), home.html (accueil)
                     partagés : édition, lien, rapport, texte/attr pour l'échappement…)
 assets/css/site.css toute la mise en forme, variables en tête de fichier
 static/             copié tel quel : images (assets/), PDF (docs/), polices, favicon,
-                    robots.txt, .htaccess
-public/             site construit, à envoyer par FTP (produit par Hugo, ne pas modifier)
+                    robots.txt, _redirects et _headers (Cloudflare)
+public/             site construit (produit par Hugo, ne pas modifier, non versionné)
 maquette/           maquette de référence (non déployée)
+.pages.yml          ce que Pages CMS permet de modifier
 GLOSSARY.md         vocabulaire du domaine (édition, étape, équipement, rapport, lien)
 ```
 
@@ -229,3 +254,39 @@ Dans les pages intérieures, le texte est du Markdown ordinaire (`## Intertitre`
 `--green` dans `assets/css/site.css`. Les teintes dérivées (survol, texte et bordures sur fond
 vert) suivent automatiquement. La même valeur est aussi écrite dans `static/favicon.svg` et dans
 `<meta name="theme-color">` (`layouts/baseof.html`) : à mettre à jour en même temps.
+
+### Hébergement : la configuration hors du dépôt
+
+Ces réglages vivent dans les interfaces de Cloudflare, d'OVH et de Pages CMS. Ils sont notés ici
+pour pouvoir tout refaire si un compte ou un projet est perdu.
+
+**Dépôt** : `Federation-francaise-de-speleologie/berger` sur GitHub (privé), branche `main`.
+
+**Cloudflare Pages** (compte de la fédération, double authentification, au moins deux membres) :
+
+1. *Workers & Pages → Create → Pages → Import an existing Git repository*. Installer l'application
+   GitHub « Cloudflare Workers & Pages » sur l'organisation, limitée au dépôt `berger`.
+2. Réglages de construction :
+
+   | Réglage                | Valeur                                                    |
+   |------------------------|-----------------------------------------------------------|
+   | Production branch      | `main`                                                    |
+   | Framework preset       | `Hugo`                                                    |
+   | Build command          | `hugo`                                                    |
+   | Build output directory | `public`                                                  |
+   | Variable `HUGO_VERSION`| `0.171.2` (Production et Preview ; au moins 0.146, voir `hugo.toml`) |
+
+3. *Settings → Build* : système de construction en v3.
+
+**Domaine** `berger.ffspeleo.fr` (zone DNS `ffspeleo.fr` chez OVH) — dans cet ordre, sinon erreur 522 :
+
+1. Dans le projet Cloudflare : *Custom domains → Set up a custom domain → berger.ffspeleo.fr*.
+2. Chez OVH, zone `ffspeleo.fr` : un enregistrement `CNAME` `berger` → `<projet>.pages.dev`
+   (remplace l'ancien enregistrement de `berger`).
+3. Si la zone contient des enregistrements `CAA`, autoriser `letsencrypt.org`, `pki.goog` et
+   `ssl.com` pour le certificat HTTPS.
+
+**Pages CMS** : se connecter sur https://app.pagescms.org avec un compte GitHub ayant les droits
+d'écriture, installer l'application GitHub Pages CMS sur l'organisation (limitée au dépôt
+`berger`), puis inviter les bénévoles par e-mail (*Collaborators → Invite*). La configuration
+de l'interface est dans `.pages.yml`.
