@@ -5,6 +5,11 @@
 {{- $debut := time.AsTime $edition.debut -}}
 {{- $fin := time.AsTime $edition.fin -}}
 {{- if ne (printf "%T" $edition.inscriptions_ouvertes) "bool" }}{{ errorf "data/edition.yaml : « inscriptions_ouvertes » doit valoir true ou false (trouvé : %v)" $edition.inscriptions_ouvertes }}{{ end -}}
+{{- range slice "prix_inscription" "prix_nuit" -}}
+  {{- $prix := index $edition . -}}
+  {{- if not (in (slice "int" "int64" "uint64" "float64") (printf "%T" $prix)) }}{{ errorf "data/edition.yaml : « %s » doit être un nombre, en euros (trouvé : %v)" . (cond (eq $prix nil) "vide" $prix) }}{{ end -}}
+  {{- if lt $prix 0 }}{{ errorf "data/edition.yaml : « %s » ne peut pas être négatif (trouvé : %v)" . $prix }}{{ end -}}
+{{- end -}}
 {{- return dict
   "nom" $edition.nom
   "affiche" $edition.affiche
