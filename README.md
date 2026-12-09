@@ -23,7 +23,7 @@ Ce fichier a trois parties :
 
 ### Installer Hugo (une seule fois)
 
-Il faut **Hugo 0.146 ou plus récent** (`hugo version` pour vérifier) ; la version « standard » suffit.
+Il faut **Hugo 0.156 ou plus récent** (`hugo version` pour vérifier) ; la version « standard » suffit.
 
 - macOS : `brew install hugo`
 - Windows : `winget install Hugo.Hugo`
@@ -274,7 +274,7 @@ pour pouvoir tout refaire si un compte ou un projet est perdu.
    | Framework preset       | `Hugo`                                                    |
    | Build command          | `hugo`                                                    |
    | Build output directory | `public`                                                  |
-   | Variable `HUGO_VERSION`| `0.171.2` (Production et Preview ; au moins 0.146, voir `hugo.toml`) |
+   | Variable `HUGO_VERSION`| `0.171.2` (Production et Preview ; au moins 0.156, voir `hugo.toml`). Sans elle, Cloudflare prend sa version par défaut, trop ancienne : la construction échoue sur `hugo.Data` |
 
 3. *Settings → Build* : système de construction en v3.
 

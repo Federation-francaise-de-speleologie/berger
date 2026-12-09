@@ -13,7 +13,7 @@ disableHugoGeneratorInject = true
 disableDefaultLanguageRedirect = true  # pas de page /fr/ qui redirige vers /
 
 [module.hugoVersion]
-  min = "0.146.0"  # organisation des gabarits layouts/_partials et layouts/_shortcodes
+  min = "0.156.0"  # hugo.Data (0.156) ; gabarits layouts/_partials et layouts/_shortcodes (0.146)
 
 # --- Réglages communs -------------------------------------------------------------------------
 # L'édition en cours (nom, dates, lieu, affiche) est dans data/edition.yaml.
