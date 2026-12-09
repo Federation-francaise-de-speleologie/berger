@@ -1,5 +1,5 @@
 {{- /* Page d'accueil. Les textes viennent de content/<langue>/_index.md, les éléments non traduits
-     (icônes, liens des étapes) de data/accueil.yaml, joints par id, l'édition et les dates de hugo.toml. */ -}}
+     (icônes, liens des étapes) de data/accueil.yaml, joints par id, l'édition (nom, dates, lieu, tarifs, état des inscriptions) de data/edition.yaml. */ -}}
 {{ define "head" }}
 {{ partial "json-ld-edition.html" . }}{{ end }}
 
@@ -7,7 +7,7 @@
 {{- $textes := .Params }}
 {{- $accueil := hugo.Data.accueil }}
 {{- $fleche := partial "texte.html" `<span aria-hidden="true">→</span>` }}
-{{- $edition := partial "edition.html" }}
+{{- $edition := partialCached "edition.html" "" site.Language.Lang }}
 {{- $affiche := $edition.affiche }}
 {{- $afficheWebp := replace $affiche ".jpg" "" }}
 {{- $dimAffiche := partial "image-dimensions.html" $affiche }}
@@ -43,16 +43,12 @@
 <section id="etapes" class="wrap steps-section" aria-labelledby="etapes-titre">
   <h2 id="etapes-titre" class="section-title tight">{{ partial "texte.html" $textes.etapes.titre }}</h2>
   <ol class="steps">
-    {{- range $etape := partial "joindre-par-id.html" (dict "nom" "étapes" "liste" $textes.etapes.liste "donnees" $accueil.etapes) }}
+    {{- range $etape := partial "joindre-par-id.html" (dict "nom" "étapes" "source" "data/accueil.yaml" "liste" $textes.etapes.liste "donnees" $accueil.etapes) }}
     <li class="step">
       <div class="step__icon">{{ partial "icone.html" (dict "nom" $etape.icone) }}</div>
       {{- $lien := partial "adresse-lien.html" $etape.lien }}
-      {{- /* Sortie du site annoncée : ↗ visible pour un site externe, texte masqué pour les lecteurs d'écran. */}}
-      {{- $sortie := "" }}
-      {{- if $lien.externe }}{{ $sortie = printf ` <span aria-hidden="true">%s</span>` $lien.fleche }}{{ end }}
-      {{- with $lien.annonce }}{{ $sortie = printf `%s<span class="sr-only"> (%s)</span>` $sortie . }}{{ end }}
-      <h3>{{ with $lien.href }}<a href="{{ . | safeURL }}">{{ partial "texte.html" $etape.titre }}{{ partial "texte.html" $sortie }}</a>{{ else }}{{ partial "texte.html" $etape.titre }}{{ end }}</h3>
-      <p>{{ partial "texte.html" (cond (and $etape.texte_ferme (not $edition.inscriptions_ouvertes)) $etape.texte_ferme $etape.texte) }}</p>
+      <h3>{{ with $lien.href }}<a href="{{ . | safeURL }}">{{ partial "texte.html" $etape.titre }}{{ partial "marque-lien.html" (dict "lien" $lien) }}</a>{{ else }}{{ partial "texte.html" $etape.titre }}{{ end }}</h3>
+      <p>{{ partial "texte.html" (cond (and $etape.texte_ferme $lien.ferme) $etape.texte_ferme $etape.texte) }}</p>
     </li>
     {{- end }}
   </ol>
@@ -74,7 +70,7 @@
     </div>
   </div>
   <ul class="amenities" aria-label="{{ partial "attr.html" .equipements_label }}">
-    {{- range $equipement := partial "joindre-par-id.html" (dict "nom" "équipements" "liste" .equipements "donnees" $accueil.equipements) }}
+    {{- range $equipement := partial "joindre-par-id.html" (dict "nom" "équipements" "source" "data/accueil.yaml" "liste" .equipements "donnees" $accueil.equipements) }}
     <li class="amenity{{ if $equipement.mis_en_avant }} amenity--dark{{ end }}">
       {{ partial "icone.html" (dict "nom" $equipement.icone "taille" 22) }}
       <div><h3>{{ partial "texte.html" $equipement.titre }}</h3><p>{{ partial "texte.html" $equipement.texte }}</p></div>
@@ -108,7 +104,8 @@
     <div class="history__text">
       <h2 id="histoire-titre">{{ partial "texte.html" .titre }}</h2>
       <p>{{ partial "texte.html" .texte }}</p>
-      <a href="{{ site.Params.liens.record1956 }}">{{ partial "texte.html" .lien }} {{ $fleche }}</a>
+      {{- $record := partial "adresse-lien.html" (dict "externe" "record1956") }}
+      <a href="{{ $record.href }}">{{ partial "texte.html" .lien }} {{ $fleche }}{{ partial "marque-lien.html" (dict "lien" $record "discret" true) }}</a>
     </div>
   </div>
 </section>

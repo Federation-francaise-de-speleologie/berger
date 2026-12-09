@@ -1,1 +1,1 @@
-<p class="signature">{{ partial "texte.html" (i18n "sign" (partial "edition.html")) }}<br><a href="mailto:{{ site.Params.inscription.mail }}">{{ site.Params.inscription.nom }}</a></p>
+<p class="signature">{{ partial "texte.html" (i18n "sign" (partialCached "edition.html" "" site.Language.Lang)) }}<br><a href="mailto:{{ site.Params.inscription.mail }}">{{ site.Params.inscription.nom }}</a></p>

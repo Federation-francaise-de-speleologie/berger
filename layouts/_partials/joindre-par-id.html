@@ -1,15 +1,26 @@
 {{- /* Joint une liste de contenu traduit à des données non traduites, par `id` (et non par rang).
-     Paramètres : nom (libellé de la liste, pour le message d'erreur), liste (éléments de
-     content/<langue>/…, chacun avec un `id`), donnees (table de data/ indexée par id).
+     Paramètres : nom (libellé de la liste, pour les messages d'erreur), source (fichier de données,
+     pour les messages d'erreur), liste (éléments de content/<langue>/…, chacun avec un `id`),
+     donnees (table de data/ indexée par id).
      Renvoie la liste, dans l'ordre du contenu, où chaque élément est fusionné avec ses données.
-     Le build s'arrête sur un id absent ou inconnu. */ -}}
+     Le build s'arrête sur un id absent du contenu ou des données, dans cette langue. */ -}}
 {{- $nom := .nom -}}
+{{- $source := .source -}}
 {{- $donnees := .donnees -}}
+{{- $ids := slice -}}
 {{- $jointure := slice -}}
 {{- range .liste -}}
   {{- $id := .id -}}
-  {{- if not $id }}{{ errorf "%s : un élément n'a pas d'id (%q)" $nom (.titre | default "?") }}{{ end -}}
-  {{- if not (isset $donnees $id) }}{{ errorf "%s : l'id %q n'existe pas dans les données (data/accueil.yaml)" $nom $id }}{{ end -}}
-  {{- $jointure = $jointure | append (merge (index $donnees $id) .) -}}
+  {{- if not $id -}}
+    {{- errorf "%s : un élément n'a pas d'id (%q)" $nom (.titre | default "?") -}}
+  {{- else if not (isset $donnees $id) -}}
+    {{- errorf "%s : l'id %q n'existe pas dans les données (%s)" $nom $id $source -}}
+  {{- else -}}
+    {{- $ids = $ids | append $id -}}
+    {{- $jointure = $jointure | append (merge (index $donnees $id) .) -}}
+  {{- end -}}
+{{- end -}}
+{{- range $id, $_ := $donnees -}}
+  {{- if not (in $ids $id) }}{{ errorf "%s : l'id %q de %s n'existe pas dans le contenu de la langue %s" $nom $id $source site.Language.Lang }}{{ end -}}
 {{- end -}}
 {{- return $jointure -}}

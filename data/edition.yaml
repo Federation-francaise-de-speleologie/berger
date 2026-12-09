@@ -37,6 +37,7 @@ prix_forfait: 10   # les deux nuits comprises dans l'inscription
 #   {fin}            8 août 2027
 #   {lieu}           Méaudre, Vercors
 #   {commune}        Méaudre
+#   {region}         Vercors
 #   {ferme}          Ferme des Prés Lauzés
 #   {prix_nuit}      5 €   /   €5
 #   {prix_forfait}   10 €  /   €10

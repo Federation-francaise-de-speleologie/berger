@@ -2,7 +2,7 @@
 {{ define "main" }}
 <section class="wrap page-hero-section" aria-labelledby="titre">
   <div class="page-hero inverse">
-    <p class="page-hero__eyebrow">{{ partial "texte.html" (i18n "eyebrow" (partial "edition.html")) }}</p>
+    <p class="page-hero__eyebrow">{{ partial "texte.html" (i18n "eyebrow" (partialCached "edition.html" "" site.Language.Lang)) }}</p>
     <h1 id="titre" class="tight">{{ partial "texte.html" .Title }}</h1>
     {{- with .Params.chapo }}
     <p class="page-hero__lead">{{ partial "texte.html" . }}</p>

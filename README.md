@@ -102,7 +102,7 @@ en français comme en anglais, dates et prix mis en forme dans la langue de la p
 | `prix_nuit`, `prix_forfait` | nombres, en euros | carte tarif de l'accueil, pages Camp et Règles |
 
 Dans les textes, ces valeurs s'écrivent entre accolades : `{nom}`, `{dates}`, `{periode}`, `{debut}`,
-`{fin}`, `{lieu}`, `{commune}`, `{ferme}`, `{prix_nuit}`, `{prix_forfait}` (exemples et rendus à la
+`{fin}`, `{lieu}`, `{commune}`, `{region}`, `{ferme}`, `{prix_nuit}`, `{prix_forfait}` (exemples et rendus à la
 fin de `data/edition.yaml`). Pour mentionner la date ou le prix dans une nouvelle phrase, on écrit
 l'emplacement au lieu de la valeur : elle suivra la prochaine édition. Un emplacement mal
 orthographié (`{nmo}`) arrête la construction avec un message qui le nomme.

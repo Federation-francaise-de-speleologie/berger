@@ -1,10 +1,10 @@
 ---
 title: "Le camp de base"
 description: "Le camp de base de {nom} à la {ferme}, près de {commune} : équipements, tarif, accès et photos."
-chapo: "À la Ferme des Prés Lauzés, près de Méaudre, à deux pas de la Spéléo-Tour José Mulot."
+chapo: "À la {ferme}, près de {commune}, à deux pas de la Spéléo-Tour José Mulot."
 ---
 
-Comme les années précédentes, le camp de base s'installe à la [Ferme des Prés Lauzés](https://fermedespreslauzes.net/), près de Méaudre, à deux pas de la Spéléo-Tour José Mulot.
+Comme les années précédentes, le camp de base s'installe à la [{ferme}](https://fermedespreslauzes.net/), près de {commune}, à deux pas de la Spéléo-Tour José Mulot.
 
 On y campe sous tente ou en camping-car. Tu y trouveras l'eau courante, des toilettes sèches, des douches chaudes, l'électricité, un espace vaisselle, une buvette et des espaces conviviaux abrités. Pas d'autres voisins que les animaux de la ferme&nbsp;!
 
@@ -13,7 +13,7 @@ Chaque soir, l'équipe de bénévoles te prépare un repas de qualité, unanimem
 {{< chiffres >}}
 {{< chiffre libelle="Tarif" valeur="{prix_nuit} par personne et par nuit" note="Deux nuits comprises dans l'inscription, les suivantes sur place" >}}
 {{< chiffre libelle="Hébergement" valeur="Tentes et camping-cars" note="Chacun vient avec le sien" >}}
-{{< chiffre libelle="Emplacement" valeur="45°08′24″&nbsp;N · 5°31′00″&nbsp;E" note="Lieu-dit Cochet, Méaudre" >}}
+{{< chiffre libelle="Emplacement" valeur="45°08′24″&nbsp;N · 5°31′00″&nbsp;E" note="Lieu-dit Cochet, {commune}" >}}
 {{< /chiffres >}}
 
 {{< encadre titre="important" >}}

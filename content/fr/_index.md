@@ -1,7 +1,7 @@
 ---
 # Page d'accueil : tous les textes sont ci-dessous, la mise en page est dans layouts/home.html
 title: "{nom} · {periode} · {lieu}"
-description: "Rassemblement international de la FFS au gouffre Berger, {dates}. Camp de base à {commune} (Vercors)."
+description: "Rassemblement international de la FFS au gouffre Berger, {dates}. Camp de base à {commune} ({region})."
 titre_partage: "{nom} : cet été, on descend dans le Berger"
 titre: "Cet été,<br>on descend dans le Berger."
 chapo: "Pendant trois semaines, des équipes du monde entier se relaient dans le gouffre pour l'explorer et l'entretenir. Chacune séjourne quelques jours au camp de base, le temps de sa descente."
@@ -41,7 +41,7 @@ etapes:
 camp:
   surtitre: "Le camp de base"
   titre: "Ta base, le temps de ta descente"
-  texte: "Tu y arrives au plus tard la veille de ta descente, pour le briefing, et tu y reprends ton souffle en remontant. Le camp s'installe à la Ferme des Prés Lauzés, près de Méaudre, à deux pas de la Spéléo-Tour José Mulot&nbsp;: le lieu où les équipes se croisent et se racontent le gouffre."
+  texte: "Tu y arrives au plus tard la veille de ta descente, pour le briefing, et tu y reprends ton souffle en remontant. Le camp s'installe à la {ferme}, près de {commune}, à deux pas de la Spéléo-Tour José Mulot&nbsp;: le lieu où les équipes se croisent et se racontent le gouffre."
   prix: "{prix_nuit}"
   prix_unite: "par personne et par nuit"
   prix_note: "Deux nuits ({prix_forfait}) sont comprises dans l'inscription&nbsp;; les suivantes se règlent sur place. Loger au camp n'est pas obligatoire, mais vivement recommandé."

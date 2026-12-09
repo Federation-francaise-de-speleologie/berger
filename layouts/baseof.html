@@ -3,7 +3,7 @@
      dans le contenu d'une balise → partial texte.html ; dans un attribut → partial attr.html.
      La règle elle-même est dans ces deux partials, pas dans les gabarits. */ -}}
 {{- $accueil := site.Home -}}
-{{- $edition := partial "edition.html" -}}
+{{- $edition := partialCached "edition.html" "" site.Language.Lang -}}
 {{- $titre := .Params.titre_onglet | default (cond .IsHome .Title (printf "%s · %s" .Title $edition.nom)) -}}
 {{- $partage := .Params.titre_partage | default .Title -}}
 {{- $css := resources.Get "css/site.css" | fingerprint "sha256" -}}
@@ -92,7 +92,8 @@
       {{- if reflect.IsMap $lien }}{{ $lien = index $lien site.Language.Lang }}{{ end }}
       {{- $logo := printf "assets/partenaires/%s.webp" $partenaire.logo }}
       {{- $dim := partial "image-dimensions.html" $logo }}
-      <li><a href="{{ $lien }}"><img src="/{{ $logo }}" width="{{ $dim.Width }}" height="{{ $dim.Height }}" alt="{{ $partenaire.nom }}" loading="lazy"></a></li>
+      {{- $cible := partial "adresse-lien.html" (dict "url" $lien) }}
+      <li><a href="{{ $cible.href }}"><img src="/{{ $logo }}" width="{{ $dim.Width }}" height="{{ $dim.Height }}" alt="{{ $partenaire.nom }}" loading="lazy">{{ partial "marque-lien.html" (dict "lien" $cible "discret" true) }}</a></li>
       {{- end }}
     </ul>
     <div class="footer-meta">
@@ -100,7 +101,8 @@
         <address>{{ partial "texte.html" (i18n "org") }} · {{ partial "texte.html" (i18n "address") }}</address>
         <p>{{ partial "texte.html" (i18n "credit") }} · {{ partial "texte.html" (i18n "realisation") }}</p>
       </div>
-      <a href="https://ffspeleo.fr">ffspeleo.fr</a>
+      {{- $ffs := partial "adresse-lien.html" (dict "url" "https://ffspeleo.fr") }}
+      <a href="{{ $ffs.href }}">ffspeleo.fr{{ partial "marque-lien.html" (dict "lien" $ffs "discret" true) }}</a>
     </div>
   </div>
 </footer>

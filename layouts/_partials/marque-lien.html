@@ -1,0 +1,8 @@
+{{- /* Marque d'un lien à placer à la fin de son texte : ↗ visible pour un site externe, et ce que le
+     lecteur d'écran doit entendre en plus (« site externe », « ouvre ta messagerie »).
+     Paramètres : lien (le dict renvoyé par adresse-lien.html), discret (facultatif : sans flèche
+     visible, pour un lien dont le contenu est une image). Renvoie du HTML. */ -}}
+{{- $marque := "" -}}
+{{- if and .lien.externe (not .discret) }}{{ $marque = printf ` <span aria-hidden="true">%s</span>` .lien.fleche }}{{ end -}}
+{{- with .lien.annonce }}{{ $marque = printf `%s<span class="sr-only"> (%s)</span>` $marque . }}{{ end -}}
+{{- return ($marque | safeHTML) -}}

@@ -1,9 +1,10 @@
 {{- /* Bouton « Demander le formulaire d'inscription » (mailto), ou message « complet » quand les
-     inscriptions sont fermées (data/edition.yaml). Paramètre : gauche (aligné à gauche). */ -}}
+     inscriptions sont fermées (data/edition.yaml, lu par adresse-lien.html). Paramètre : gauche (aligné à gauche). */ -}}
+{{- $lien := partial "adresse-lien.html" (dict "inscription" true) -}}
 <p class="cta{{ if .gauche }} cta--left{{ end }}">
-{{- if (partial "edition.html").inscriptions_ouvertes -}}
-<a class="btn btn--primary" href="{{ (partial "adresse-lien.html" (dict "inscription" true)).href | safeURL }}">{{ partial "texte.html" (i18n "cta") }}</a>
-{{- else -}}
+{{- if $lien.ferme -}}
 <span class="cta__closed">{{ partial "texte.html" (i18n "registrations_closed") }}</span>
+{{- else -}}
+<a class="btn btn--primary" href="{{ $lien.href | safeURL }}">{{ partial "texte.html" (i18n "cta") }}</a>
 {{- end -}}
 </p>
