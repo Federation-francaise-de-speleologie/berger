@@ -1,0 +1,12 @@
+{{- /* Remplace dans un texte les emplacements {nom}, {dates}, {prix_nuit}… par les valeurs de l'édition
+     (data/edition.yaml). Un emplacement inconnu (faute de frappe) arrête la construction.
+     Appelé par texte.html et attr.html : tout texte affiché passe donc par ici. */ -}}
+{{- $texte := string . -}}
+{{- if strings.Contains $texte "{" -}}
+  {{- range $cle, $valeur := partialCached "variables-edition.html" "" site.Language.Lang -}}
+    {{- $texte = replace $texte (printf "{%s}" $cle) (string $valeur) -}}
+  {{- end -}}
+  {{- $reste := findRE `\{[a-z_]+\}` $texte -}}
+  {{- if $reste }}{{ errorf "Emplacement inconnu dans un texte : %s (emplacements valides : voir la fin de data/edition.yaml)" (delimit (uniq $reste) ", ") }}{{ end -}}
+{{- end -}}
+{{- return $texte -}}

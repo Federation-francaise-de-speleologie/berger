@@ -13,14 +13,14 @@ En voiture&nbsp;: 21&nbsp;km, environ 35&nbsp;minutes jusqu'au parking de la Mol
 {{< /liens >}}
 
 {{< encadre titre="warning" >}}
-Le samedi et le dimanche, la route est interdite entre 9&nbsp;h et 18&nbsp;h. Informations au camp.
+La route est interdite à la circulation le samedi et le dimanche, de 9&nbsp;h à 18&nbsp;h. Renseignements au camp.
 {{< /encadre >}}
 
-N'oubliez pas de préciser au camp quel(s) véhicule(s) vous allez laisser au parking de la Molière.
+N'oublie pas d'indiquer au camp le ou les véhicules que tu laisses au parking de la Molière.
 
 ## De la Molière au gouffre Berger
 
-D'abord, ne vous perdez pas&nbsp;!
+Première consigne&nbsp;: ne te perds pas&nbsp;!
 
 {{< chiffres >}}
 {{< chiffre libelle="Entrée du gouffre" valeur="45°13′08″&nbsp;N · 5°36′16″&nbsp;E" note="Plateau de Sornin, Engins" >}}

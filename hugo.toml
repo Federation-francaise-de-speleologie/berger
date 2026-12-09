@@ -5,7 +5,7 @@
 baseURL = "https://berger.ffspeleo.fr/"
 title = "camp berger"  # nom du site : logo, og:site_name
 defaultContentLanguage = "fr"
-defaultContentLanguageInSubdir = false  # français à la racine, les autres langues dans /en/, /es/, /de/
+defaultContentLanguageInSubdir = false  # français à la racine, l'anglais dans /en/
 disableKinds = ["taxonomy", "term", "rss", "section", "sitemap"]
 enableRobotsTXT = false  # static/robots.txt est copié tel quel
 disableHugoGeneratorInject = true
@@ -14,14 +14,10 @@ disableDefaultLanguageRedirect = true  # pas de page /fr/ qui redirige vers /
 [module.hugoVersion]
   min = "0.146.0"  # organisation des gabarits layouts/_partials et layouts/_shortcodes
 
-# --- Édition en cours : à mettre à jour chaque année -----------------------------------------
-# Les textes rédigés (titres, descriptions, dates en toutes lettres) sont dans content/<langue>/.
+# --- Réglages communs -------------------------------------------------------------------------
+# L'édition en cours (nom, dates, lieu, affiche) est dans data/edition.yaml.
 [params]
-  edition = "Berger 2027"
-  dateDebut = "2027-07-17"
-  dateFin = "2027-08-08"
-  affiche = "assets/affiche-berger-2027.jpg"  # dans static/ ; variantes .webp et -300.webp à côté
-  rapportsAccueil = 5                          # rapports récents affichés en tuile sur l'accueil
+  rapportsAccueil = 5  # rapports récents affichés en tuile sur l'accueil
 
 [params.inscription]
   mail = "r.limagne@gmail.com"  # destinataire des demandes de formulaire d'inscription
@@ -48,20 +44,6 @@ disableDefaultLanguageRedirect = true  # pas de page /fr/ qui redirige vers /
     contentDir = "content/en"
     [languages.en.params]
       ogLocale = "en_GB"
-  [languages.es]
-    weight = 3
-    label = "Español"
-    locale = "es-ES"
-    contentDir = "content/es"
-    [languages.es.params]
-      ogLocale = "es_ES"
-  [languages.de]
-    weight = 4
-    label = "Deutsch"
-    locale = "de-DE"
-    contentDir = "content/de"
-    [languages.de.params]
-      ogLocale = "de_DE"
 
 # --- Sitemap : un seul fichier /sitemap.xml pour toutes les langues (layouts/home.sitemapcomplet.xml)
 [outputFormats.sitemapcomplet]

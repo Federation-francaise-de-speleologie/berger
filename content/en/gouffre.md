@@ -13,14 +13,14 @@ By car: 21&nbsp;km, about 35&nbsp;minutes to the La Molière car park.
 {{< /liens >}}
 
 {{< encadre titre="warning" >}}
-On Saturdays and Sundays, the road is closed between 9&nbsp;a.m. and 6&nbsp;p.m. Ask at camp for details.
+The road is closed to traffic on Saturdays and Sundays, from 9&nbsp;a.m. to 6&nbsp;p.m. Ask at camp for details.
 {{< /encadre >}}
 
-Don't forget to tell the camp which vehicle(s) you will be leaving at the La Molière car park.
+Remember to tell the camp which vehicle or vehicles you are leaving at the La Molière car park.
 
 ## From La Molière to the Gouffre Berger
 
-First of all, don't get lost!
+First rule: don't get lost!
 
 {{< chiffres >}}
 {{< chiffre libelle="Cave entrance" valeur="45°13′08″&nbsp;N · 5°36′16″&nbsp;E" note="Sornin plateau, Engins" >}}

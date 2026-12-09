@@ -1,0 +1,44 @@
+# ============================================================================================
+#  TOUT CE QUI CHANGE D'UNE ÉDITION À L'AUTRE EST DANS CE FICHIER.
+#  Les textes du site (accueil, règles, camp…) reprennent ces valeurs tout seuls : on ne
+#  modifie rien d'autre. Garder les guillemets et les deux espaces d'indentation.
+# ============================================================================================
+
+# --- Inscriptions : true = ouvertes, false = fermées. ---------------------------------------
+# Mettre false quand le rassemblement est complet : le bouton et le lien d'inscription disparaissent
+# de tout le site et laissent place à un message « complet ».
+inscriptions_ouvertes: true
+
+# --- L'édition ------------------------------------------------------------------------------
+nom: "Berger 2027"
+debut: "2027-07-17"   # année-mois-jour
+fin: "2027-08-08"
+affiche: "assets/affiche-berger-2027.jpg"  # dans static/ ; variantes .webp et -300.webp à côté
+
+# --- Le lieu --------------------------------------------------------------------------------
+lieu:
+  nom: "Ferme des Prés Lauzés"
+  commune: "Méaudre"
+  region: "Vercors"
+  code_postal: "38112"
+  pays: "FR"
+
+# --- Tarifs, en euros (nombres seuls) -------------------------------------------------------
+prix_nuit: 5       # une nuit au camp, par personne
+prix_forfait: 10   # les deux nuits comprises dans l'inscription
+
+# --------------------------------------------------------------------------------------------
+# Dans les textes (content/ et i18n/), ces valeurs s'écrivent entre accolades et sont remplacées
+# à la construction du site, dans la langue de la page :
+#   {nom}            Berger 2027
+#   {dates}          du 17 juillet au 8 août 2027   /   17 July to 8 August 2027
+#   {periode}        17 juillet – 8 août
+#   {debut}          17 juillet
+#   {fin}            8 août 2027
+#   {lieu}           Méaudre, Vercors
+#   {commune}        Méaudre
+#   {ferme}          Ferme des Prés Lauzés
+#   {prix_nuit}      5 €   /   €5
+#   {prix_forfait}   10 €  /   €10
+# Un emplacement mal orthographié (ex. {nmo}) arrête la construction avec un message d'erreur.
+# --------------------------------------------------------------------------------------------

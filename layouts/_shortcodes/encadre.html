@@ -2,7 +2,7 @@
      {{< encadre titre="important" >}}Texte{{< /encadre >}} — titre : « important », « warning » ou rien. */ -}}
 <div class="callout">
   {{- with .Get "titre" }}
-  <p class="callout__title">{{ i18n . | safeHTML }}</p>
+  <p class="callout__title">{{ partial "texte.html" (i18n .) }}</p>
   {{- end }}
   {{ .Inner | strings.TrimSpace | $.Page.RenderString (dict "display" "block") }}
 </div>

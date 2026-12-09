@@ -1,17 +1,19 @@
 {{- /* Carte cliquable d'une liste de liens.
-     Paramètres : texte, et une cible parmi page (nom de page du site), fichier (chemin dans static/),
+     Paramètres : texte (facultatif pour une page : son titre par défaut), et une cible parmi page (nom de page du site), fichier (chemin dans static/),
      externe (nom d'une adresse de [params.liens] dans hugo.toml) ou url ;
-     service (optionnel) : nom affiché avant la flèche, ex. « Google Maps ». */ -}}
-{{- $href := .url -}}
-{{- with .externe }}{{ $href = index site.Params.liens . }}{{ end -}}
-{{- with .page }}{{ $href = (site.GetPage (printf "/%s" .)).RelPermalink }}{{ end -}}
+     service (optionnel) : nom affiché avant la flèche, ex. « Google Maps ».
+     La flèche et l'annonce « site externe » viennent du module Lien (adresse-lien.html). */ -}}
+{{- $lien := partial "adresse-lien.html" . -}}
+{{- $texte := .texte -}}
+{{- with .page }}{{ $texte = $texte | default (site.GetPage (printf "/%s" .)).Title }}{{ end -}}
 {{- $service := "" -}}
 {{- with .service }}{{ $service = printf "%s " (htmlEscape .) }}{{ end -}}
-{{- $meta := printf `%s<span aria-hidden="true">→</span>` $service -}}
+{{- $annonce := "" -}}
+{{- with $lien.annonce }}{{ $annonce = printf `<span class="sr-only"> (%s)</span>` . }}{{ end -}}
+{{- $meta := printf `%s<span aria-hidden="true">%s</span>%s` $service $lien.fleche $annonce -}}
 {{- $classe := "" -}}
 {{- with .fichier -}}
-  {{- $href = printf "/%s" . -}}
   {{- $meta = printf "%s · %s" (partial "type-fichier.html" .) (partial "taille-fichier.html" .) -}}
   {{- $classe = " link-card__meta--file" -}}
 {{- end -}}
-<li><a class="link-card" href="{{ $href }}"><span class="link-card__label">{{ .texte | safeHTML }}</span> <span class="link-card__meta{{ $classe }}">{{ $meta | safeHTML }}</span></a></li>
+<li><a class="link-card" href="{{ $lien.href }}"><span class="link-card__label">{{ partial "texte.html" $texte }}</span> <span class="link-card__meta{{ $classe }}">{{ partial "texte.html" $meta }}</span></a></li>

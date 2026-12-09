@@ -1,0 +1,5 @@
+{{- /* Texte rédigé à placer dans le CONTENU d'une balise (<p>, <h2>, <span>…).
+     Les textes peuvent contenir du HTML (&nbsp;, <br>, <span class="sr-only">) : on les laisse tels quels.
+     Les emplacements {nom}, {dates}… sont remplacés (voir variables.html).
+     Pour une valeur d'ATTRIBUT (alt, aria-label, content), utiliser attr.html. */ -}}
+{{- return (partial "variables.html" . | safeHTML) -}}

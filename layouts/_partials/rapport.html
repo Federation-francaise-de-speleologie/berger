@@ -1,0 +1,18 @@
+{{- /* Module Rapport : tout ce qu'il faut pour afficher le rapport d'une édition passée.
+     Paramètre : une ligne de data/rapports.yaml (annee, calameo).
+     Les conventions de nommage (B25.pdf, dossiers, repli sur le compte Calaméo) restent ici.
+     Renvoie : annee, pdf (chemin dans static/), taille (« 4,2 Mo »), couverture (chemin dans static/),
+     dimensions (largeur et hauteur de la couverture), en_ligne (adresse de lecture sur Calaméo). */ -}}
+{{- $code := printf "B%02d" (mod .annee 100) -}}
+{{- $pdf := printf "docs/rapports/%s.pdf" $code -}}
+{{- $couverture := printf "assets/rapports/%s.webp" $code -}}
+{{- $enLigne := site.Params.liens.calameoCompte -}}
+{{- with .calameo }}{{ $enLigne = printf "https://www.calameo.com/read/%v" . }}{{ end -}}
+{{- return dict
+  "annee" .annee
+  "pdf" $pdf
+  "taille" (partial "taille-fichier.html" $pdf)
+  "couverture" $couverture
+  "dimensions" (partial "image-dimensions.html" $couverture)
+  "en_ligne" $enLigne
+-}}

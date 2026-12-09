@@ -1,5 +1,20 @@
-# Éléments non traduits de l'accueil, dans l'ordre des listes de content/<langue>/_index.md.
+# Éléments non traduits de l'accueil, joints aux listes de content/<langue>/_index.md par `id`
+# (partial joindre-par-id.html) : l'ordre d'affichage est celui du contenu, pas celui de ce fichier.
 # Noms d'icônes disponibles : voir layouts/_partials/icone.html.
-icones_etapes: [document, equipe, valider, descendre]
-icones_equipements: [tente, repas, douche, electricite, buvette, horloge]
-equipement_mis_en_avant: 6  # numéro de la carte équipement affichée sur fond sombre (briefing obligatoire)
+
+# Étapes. lien : page du site, adresse de [params.liens] (hugo.toml),
+# ou inscription: true pour la demande de formulaire par e-mail ; {} = pas de lien.
+etapes:
+  regles:      {icone: document,  lien: {page: regles}}
+  equipe:      {icone: equipe,    lien: {externe: facebook}}
+  inscription: {icone: valider,   lien: {inscription: true}}
+  descente:    {icone: descendre, lien: {page: gouffre}}
+
+# Équipements du camp. mis_en_avant : carte affichée sur fond sombre (briefing obligatoire).
+equipements:
+  tentes:      {icone: tente}
+  repas:       {icone: repas}
+  douches:     {icone: douche}
+  electricite: {icone: electricite}
+  buvette:     {icone: buvette}
+  briefing:    {icone: horloge, mis_en_avant: true}

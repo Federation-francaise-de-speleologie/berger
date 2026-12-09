@@ -1,0 +1,15 @@
+{{- /* Joint une liste de contenu traduit à des données non traduites, par `id` (et non par rang).
+     Paramètres : nom (libellé de la liste, pour le message d'erreur), liste (éléments de
+     content/<langue>/…, chacun avec un `id`), donnees (table de data/ indexée par id).
+     Renvoie la liste, dans l'ordre du contenu, où chaque élément est fusionné avec ses données.
+     Le build s'arrête sur un id absent ou inconnu. */ -}}
+{{- $nom := .nom -}}
+{{- $donnees := .donnees -}}
+{{- $jointure := slice -}}
+{{- range .liste -}}
+  {{- $id := .id -}}
+  {{- if not $id }}{{ errorf "%s : un élément n'a pas d'id (%q)" $nom (.titre | default "?") }}{{ end -}}
+  {{- if not (isset $donnees $id) }}{{ errorf "%s : l'id %q n'existe pas dans les données (data/accueil.yaml)" $nom $id }}{{ end -}}
+  {{- $jointure = $jointure | append (merge (index $donnees $id) .) -}}
+{{- end -}}
+{{- return $jointure -}}

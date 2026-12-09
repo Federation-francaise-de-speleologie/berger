@@ -1,0 +1,31 @@
+{{- /* Module Lien : résout une cible de lien et dit ce qu'il faut en annoncer au lecteur.
+     La cible est décrite par une seule de ces clés :
+     page (nom de page du site), fichier (chemin dans static/), externe (nom d'une adresse de
+     [params.liens] dans hugo.toml), url, ou inscription: true (demande du formulaire par e-mail,
+     destinataire dans hugo.toml, objet dans i18n).
+     Renvoie un dict :
+       href     adresse ("" si aucune cible)
+       nature   "page", "fichier", "externe", "mail" ou "" (aucune cible)
+       externe  true si le lien sort du site
+       fleche   « ↗ » si le lien sort du site, « → » sinon
+       annonce  ce que le lecteur d'écran doit entendre en plus (« site externe »…), "" si rien */ -}}
+{{- $href := .url | default "" -}}
+{{- $nature := cond (ne $href "") "externe" "" -}}
+{{- with .externe }}{{ $href = index site.Params.liens . }}{{ $nature = "externe" }}{{ end -}}
+{{- with .page }}{{ $href = (site.GetPage (printf "/%s" .)).RelPermalink }}{{ $nature = "page" }}{{ end -}}
+{{- with .fichier }}{{ $href = printf "/%s" . }}{{ $nature = "fichier" }}{{ end -}}
+{{- /* Inscriptions fermées (data/edition.yaml) : la demande de formulaire n'est plus proposée. */ -}}
+{{- if and .inscription (partial "edition.html").inscriptions_ouvertes -}}
+  {{- $objet := replace (urlquery (i18n "mail_subject" (partial "edition.html"))) "+" "%20" -}}
+  {{- $href = printf "mailto:%s?subject=%s" site.Params.inscription.mail $objet -}}
+  {{- $nature = "mail" -}}
+{{- end -}}
+{{- $annonce := "" -}}
+{{- if eq $nature "externe" }}{{ $annonce = i18n "external" }}{{ else if eq $nature "mail" }}{{ $annonce = i18n "opens_mail" }}{{ end -}}
+{{- return dict
+  "href" $href
+  "nature" $nature
+  "externe" (eq $nature "externe")
+  "fleche" (cond (eq $nature "externe") "↗" "→")
+  "annonce" $annonce
+-}}

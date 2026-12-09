@@ -1,2 +1,2 @@
 {{- /* Un chiffre clé. Paramètres : libelle, valeur, note. */ -}}
-<div class="fact"><dt>{{ .libelle | safeHTML }}</dt><dd class="fact__value">{{ .valeur | safeHTML }}</dd><dd class="fact__note">{{ .note | safeHTML }}</dd></div>
+<div class="fact"><dt>{{ partial "texte.html" .libelle }}</dt><dd class="fact__value">{{ partial "texte.html" .valeur }}</dd><dd class="fact__note">{{ partial "texte.html" .note }}</dd></div>

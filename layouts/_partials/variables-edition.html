@@ -1,0 +1,17 @@
+{{- /* Valeurs que les textes peuvent insérer par un emplacement {nom}, {dates}… (liste dans
+     data/edition.yaml). Mises en forme dans la langue de la page : appeler via partialCached avec
+     la langue en variante (voir variables.html). */ -}}
+{{- $edition := partial "edition.html" -}}
+{{- $tarifs := hugo.Data.edition -}}
+{{- return dict
+  "nom" $edition.nom
+  "dates" (i18n "dates_phrase" $edition)
+  "periode" (printf "%s – %s" $edition.debut_court $edition.fin_court)
+  "debut" $edition.debut_court
+  "fin" $edition.fin_longue
+  "lieu" $edition.lieu.texte
+  "commune" $edition.lieu.commune
+  "ferme" $edition.lieu.nom
+  "prix_nuit" (i18n "price" $tarifs.prix_nuit)
+  "prix_forfait" (i18n "price" $tarifs.prix_forfait)
+-}}

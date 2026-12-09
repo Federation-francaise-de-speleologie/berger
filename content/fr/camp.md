@@ -1,23 +1,23 @@
 ---
 title: "Le camp de base"
-description: "Le camp de base de Berger 2027 à la Ferme des Prés Lauzés, près de Méaudre : équipements, tarif, accès et photos."
+description: "Le camp de base de {nom} à la {ferme}, près de {commune} : équipements, tarif, accès et photos."
 chapo: "À la Ferme des Prés Lauzés, près de Méaudre, à deux pas de la Spéléo-Tour José Mulot."
 ---
 
-Comme les années précédentes, le camp de base est installé à la [Ferme des Prés Lauzés](https://fermedespreslauzes.net/), près de Méaudre, à deux pas de la Spéléo-Tour José Mulot.
+Comme les années précédentes, le camp de base s'installe à la [Ferme des Prés Lauzés](https://fermedespreslauzes.net/), près de Méaudre, à deux pas de la Spéléo-Tour José Mulot.
 
-Accueil en tentes ou camping-cars. Vous trouverez eau courante, toilettes sèches, douches chaudes, électricité, espace vaisselle, buvette, et des espaces de convivialité aménagés et abrités. Aucun voisinage, sinon les animaux de la ferme&nbsp;!
+On y campe sous tente ou en camping-car. Tu y trouveras l'eau courante, des toilettes sèches, des douches chaudes, l'électricité, un espace vaisselle, une buvette et des espaces conviviaux abrités. Pas d'autres voisins que les animaux de la ferme&nbsp;!
 
-Chaque soir, l'équipe de bénévoles vous propose des repas de qualité, unanimement salués lors des éditions précédentes&nbsp;!
+Chaque soir, l'équipe de bénévoles te prépare un repas de qualité, unanimement salué lors des éditions précédentes&nbsp;!
 
 {{< chiffres >}}
-{{< chiffre libelle="Tarif" valeur="5&nbsp;€ par personne et par jour" note="À régler sur place" >}}
-{{< chiffre libelle="Hébergement" valeur="Tentes et camping-cars" note="Chacun apporte le sien" >}}
+{{< chiffre libelle="Tarif" valeur="{prix_nuit} par personne et par nuit" note="Deux nuits comprises dans l'inscription, les suivantes sur place" >}}
+{{< chiffre libelle="Hébergement" valeur="Tentes et camping-cars" note="Chacun vient avec le sien" >}}
 {{< chiffre libelle="Emplacement" valeur="45°08′24″&nbsp;N · 5°31′00″&nbsp;E" note="Lieu-dit Cochet, Méaudre" >}}
 {{< /chiffres >}}
 
 {{< encadre titre="important" >}}
-Berger 2027 est un rassemblement, c'est-à-dire un lieu où l'on se rencontre&nbsp;: c'est l'un des aspects les plus enrichissants du camp. Sachez en profiter&nbsp;! S'il n'est pas obligatoire de venir vous installer ici pour votre séjour, c'est vivement recommandé. D'ailleurs, votre présence est obligatoire la veille de votre descente pour le briefing du soir, et il faudra bien rapporter vos sacs poubelles extraits du gouffre&nbsp;!
+{nom} est un rassemblement&nbsp;: on y vient aussi pour se rencontrer, et c'est l'un des aspects les plus enrichissants du camp. Profites-en&nbsp;! Dormir au camp n'est pas obligatoire, mais c'est vivement recommandé&nbsp;: deux nuits sont d'ailleurs comprises dans l'inscription. En revanche, tu dois être présent la veille de ta descente pour le briefing du soir, et il faudra bien rapporter au camp les sacs de déchets sortis du gouffre&nbsp;!
 {{< /encadre >}}
 
 ## Venir au camp
@@ -41,4 +41,4 @@ Berger 2027 est un rassemblement, c'est-à-dire un lieu où l'on se rencontre&nb
 {{< photo src="camp-05" alt="Panorama du camp : tentes et voitures dispersées dans un grand pré, barnums blancs à droite, forêt en arrière-plan." >}}
 {{< /galerie >}}
 
-{{< conclusion >}}Au camp de base de Berger 2027&nbsp;: rencontres, partage et convivialité. Bienvenue&nbsp;!{{< /conclusion >}}
+{{< conclusion >}}Au camp de base de {nom}&nbsp;: rencontres, partage et convivialité. Bienvenue&nbsp;!{{< /conclusion >}}

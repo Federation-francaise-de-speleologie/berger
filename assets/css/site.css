@@ -60,8 +60,14 @@
   --label: #5b6a60;        /* petits libellés, séparateurs */
   --line: #d8d0c0;         /* bordures */
   --tile: #e2dac8;         /* tuiles rapports */
-  --tile-archives: var(--line); /* tuile « 2012 → 2020 » */
   --on-ink: #c9d3cc;       /* texte secondaire sur fond encre */
+
+  /* Rôles qui ne suivent pas le thème sombre : surfaces colorées et couleur du texte posé dessus */
+  --accent: var(--green);                 /* liens, filets et icônes posés sur le fond de page */
+  --accent-hover: var(--green-dark);
+  --paper: #f6f2ea;                       /* texte clair sur fond vert ou encre */
+  --ink-solid: #1d2a22;                   /* texte foncé sur fond jaune */
+  --deep: #1d2a22;                        /* fond encre (histoire, tuile sombre) */
 
   --fs-h2: clamp(32px, 3vw + 16px, 44px);   /* titres de section secondaires */
 
@@ -77,6 +83,27 @@
   --page-max: 1200px;      /* largeur du contenu, hors marges */
   --gutter: clamp(16px, 4vw, 32px);
   --section-space: clamp(64px, 10vw, 96px);
+}
+
+/* --- Thème sombre : même structure, seules les valeurs changent ------------- */
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --ground: #111915;
+    --card: #1a241e;
+    --sand: #16201a;
+    --ink: #e9eee9;
+    --muted: #b6c1ba;
+    --label: #94a39a;
+    --line: #2f3d35;
+    --tile: #222e27;
+    --deep: #0b110d;
+    --accent: #7fd1a6;
+    --accent-hover: #a9e5c5;
+  }
+  /* Blocs encre : un filet les détache du fond de page, devenu presque aussi sombre qu'eux */
+  .history, .amenity--dark { box-shadow: inset 0 0 0 1px var(--line); }
 }
 
 /* --- Base ----------------------------------------------------------------- */
@@ -103,8 +130,8 @@ body {
 
 img, svg { display: block; max-width: 100%; }
 
-a { color: var(--green); }
-a:hover { color: var(--green-dark); }
+a { color: var(--accent); }
+a:hover { color: var(--accent-hover); }
 
 h1, h2, h3 {
   font-family: var(--font-title);
@@ -116,7 +143,7 @@ h1, h2, h3 {
 p { margin: 0; }
 
 :focus-visible {
-  outline: 3px solid var(--green);
+  outline: 3px solid var(--accent);
   outline-offset: 3px;
   border-radius: 4px;
 }
@@ -158,7 +185,7 @@ p { margin: 0; }
 
 /* Petit titre de rubrique en capitales */
 .eyebrow {
-  color: var(--green);
+  color: var(--accent);
   font-weight: 600;
   font-size: 15px;
   letter-spacing: 0.08em;
@@ -175,21 +202,30 @@ p { margin: 0; }
   text-decoration: none;
   text-align: center;
 }
-.btn--light { background: var(--ground); color: var(--green); }
+.btn--light { background: var(--paper); color: var(--green); }
 .btn--light:hover { background: #fff; color: var(--green-dark); }
 .btn--outline {
   border: 1.5px solid var(--on-green-line);
-  color: var(--ground);
+  color: var(--paper);
   font-weight: 500;
 }
 .btn--outline:hover { background: rgb(255 255 255 / 0.08); color: #fff; }
 .btn--primary {
   background: var(--green);
-  color: var(--ground);
+  color: var(--paper);
   padding: 18px 36px;
   font-size: 18px;
 }
-.btn--primary:hover { background: var(--green-dark); color: var(--ground); }
+.btn--primary:hover { background: var(--green-dark); color: var(--paper); }
+/* Message « inscriptions closes » à la place du bouton d'inscription. */
+.cta__closed {
+  display: inline-block;
+  padding: 18px 36px;
+  border-radius: var(--radius-pill);
+  background: var(--sand);
+  color: var(--ink);
+  font-weight: 600;
+}
 
 /* --- En-tête -------------------------------------------------------------- */
 
@@ -203,12 +239,30 @@ p { margin: 0; }
 }
 
 .logo {
+  display: inline-flex;
+  gap: 8px;
+  align-items: flex-end;
   font-family: var(--font-title);
   font-weight: 800;
-  font-size: 24px;
-  color: var(--green);
+  font-size: 26px;
+  line-height: 1;
+  color: var(--accent);
   text-decoration: none;
 }
+
+.logo { position: relative; padding-left: 94px; min-height: 92px; }  /* place réservée : 92 px de dessin */
+.logo img {  /* 140 px en absolu : le dessin déborde sans pousser le reste */
+  position: absolute;
+  left: -30px;
+  bottom: -30px;
+  height: 140px;
+  width: auto;
+  z-index: -1;
+}
+
+/* Nom sur deux lignes décalées, calé sur le bas du dessin */
+.logo__texte { display: flex; flex-direction: column; padding-bottom: 6px; }
+.logo__texte span:last-child { margin-left: 1.1em; }
 
 .site-nav {
   display: flex;
@@ -217,7 +271,21 @@ p { margin: 0; }
   align-items: center;
   font-size: 15px;
   font-weight: 500;
+  /* Neutralise les styles par défaut de l'attribut popover (menu déroulant sur mobile, toujours visible ici) */
+  position: static;
+  inset: auto;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  background: none;
+  color: inherit;
 }
+
+/* Bouton du menu : n'apparaît que sur petit écran (voir plus bas) */
+.menu-toggle { display: none; }
 .site-nav nav { display: flex; }
 .site-nav ul {
   display: flex;
@@ -234,7 +302,7 @@ p { margin: 0; }
   text-decoration: none;
   border-radius: var(--radius-pill);
 }
-.site-nav a:hover { color: var(--green); text-decoration: underline; text-underline-offset: 4px; }
+.site-nav a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
 
 /* Sélecteur de langue : une pilule, une entrée par langue */
 .site-nav .lang-switch {
@@ -250,7 +318,7 @@ p { margin: 0; }
 .lang-switch li { display: flex; align-items: center; }
 .site-nav .lang-switch a { padding: 10px 6px; }
 .lang-switch a[aria-current="page"] {
-  color: var(--green);
+  color: var(--accent);
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 4px;
@@ -262,21 +330,42 @@ p { margin: 0; }
 
 .hero {
   background: var(--green);
-  color: var(--ground);
+  color: var(--paper);
   border-radius: var(--radius-xl);
   padding: clamp(28px, 6vw, 64px);
   display: flex;
   flex-wrap: wrap;
   gap: 48px;
   align-items: center;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.hero__deco {  /* filigrane : le logo, en grand, posé sur le bas du bandeau entre le texte et l'affiche */
+  position: absolute;
+  right: -5%;
+  bottom: -12%;
+  width: clamp(220px, 32vw, 400px);
+  height: auto;
+  opacity: .2;
+  filter: brightness(0) invert(1);  /* vert -> blanc sur le fond vert */
+  z-index: -1;
+  pointer-events: none;
+}
+@media (max-width: 760px) {
+  /* affiche empilée sous le texte : le filigrane se pose juste au-dessus d'elle, à droite des boutons */
+  .hero__deco { right: -24px; bottom: 560px; width: 180px; }
 }
 .hero__text { flex: 999 1 480px; min-width: 0; }
-.hero__media { flex: 1 1 260px; min-width: 0; display: flex; justify-content: center; }
+.hero__media { flex: 1 1 300px; min-width: 0; display: flex; justify-content: center; }
+@media (min-width: 900px) {
+  .hero__media { margin-right: clamp(40px, 9vw, 130px); }  /* décale l'affiche vers la gauche (ignoré quand elle passe sous le texte) */
+}
 
 .badge {
   display: inline-block;
   background: var(--sun);
-  color: var(--ink);
+  color: var(--ink-solid);
   font-weight: 600;
   font-size: 15px;
   padding: 8px 16px;
@@ -358,6 +447,7 @@ p { margin: 0; }
   margin: 0 auto 20px;
   border-radius: 50%;
   background: var(--sun);
+  color: var(--ink-solid);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -368,6 +458,8 @@ p { margin: 0; }
   margin: 0 0 8px;
 }
 .step h3::before { content: counter(step) ". " / ""; }
+.step h3 a { color: inherit; text-decoration: underline; text-decoration-color: var(--sun); text-decoration-thickness: 3px; text-underline-offset: 6px; }
+.step h3 a:hover { color: var(--accent); }
 .step p { color: var(--muted); }
 
 .cta { text-align: center; margin-top: 48px; }
@@ -394,6 +486,7 @@ p { margin: 0; }
 .price {
   flex: 1 1 336px;
   background: var(--sun);
+  color: var(--ink-solid);
   border-radius: var(--radius-lg);
   padding: 28px;
 }
@@ -417,13 +510,13 @@ p { margin: 0; }
   gap: 14px;
   align-items: flex-start;
 }
-.amenity svg { flex: none; margin-top: 4px; color: var(--green); }
+.amenity svg { flex: none; margin-top: 4px; color: var(--accent); }
 .amenity h3 {
   font-size: 21px;
   margin: 0;
 }
 .amenity p { color: var(--muted); font-size: 15px; }
-.amenity--dark { background: var(--ink); color: var(--ground); }
+.amenity--dark { background: var(--deep); color: var(--paper); }
 .amenity--dark p { color: var(--on-ink); }
 .amenity--dark svg { color: var(--sun); }
 
@@ -468,9 +561,9 @@ p { margin: 0; }
   font-weight: 600;
   font-size: 18px;
 }
-.link-card:hover { color: var(--ink); box-shadow: inset 0 0 0 2px var(--green); }
+.link-card:hover { color: var(--ink); box-shadow: inset 0 0 0 2px var(--accent); }
 .link-card:hover .link-card__label { text-decoration: underline; text-underline-offset: 4px; }
-.link-card__meta { color: var(--green); }
+.link-card__meta { color: var(--accent); }
 .link-card__meta--file { color: var(--label); font-weight: 500; font-size: 15px; }
 
 /* --- Histoire 1956 -------------------------------------------------------- */
@@ -478,8 +571,8 @@ p { margin: 0; }
 .history-section { padding-block: var(--section-space); }
 
 .history {
-  background: var(--ink);
-  color: var(--ground);
+  background: var(--deep);
+  color: var(--paper);
   border-radius: var(--radius-xl);
   padding: clamp(32px, 5vw, 56px) clamp(28px, 6vw, 64px);
   display: flex;
@@ -527,24 +620,22 @@ p { margin: 0; }
   aspect-ratio: 3 / 4;
   border-radius: var(--radius-sm);
   display: flex;
-  align-items: flex-end;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 4px;
   padding: 16px;
   color: var(--ink);
   text-decoration: none;
   background: var(--tile);
+}
+.report:hover { color: var(--ink); box-shadow: inset 0 0 0 2px var(--accent); }
+.report__year {
   font-family: var(--font-title);
   font-weight: 800;
   font-size: 28px;
+  line-height: 1.1;
 }
-.report:hover { color: var(--ink); box-shadow: inset 0 0 0 2px var(--green); }
-
-/* Dernière tuile : renvoie vers la page de tous les rapports */
-.report--more {
-  background: var(--tile-archives);
-  font-family: var(--font-text);
-  font-weight: 600;
-  font-size: 16px;
-}
+.report__meta { font-size: 14px; font-weight: 500; color: var(--muted); }
 
 /* --- Pages internes ------------------------------------------------------ */
 
@@ -552,14 +643,14 @@ p { margin: 0; }
 
 .page-hero {
   background: var(--green);
-  color: var(--ground);
+  color: var(--paper);
   border-radius: var(--radius-xl);
   padding: clamp(28px, 5vw, 56px) clamp(28px, 6vw, 64px);
 }
 .page-hero__eyebrow {
   display: inline-block;
   background: var(--sun);
-  color: var(--ink);
+  color: var(--ink-solid);
   font-weight: 600;
   font-size: 15px;
   padding: 6px 14px;
@@ -599,6 +690,7 @@ p { margin: 0; }
 
 .callout {
   background: var(--sun);
+  color: var(--ink-solid);
   border-radius: var(--radius-lg);
   padding: 24px 28px;
   font-size: 18px;
@@ -615,7 +707,7 @@ p { margin: 0; }
   font-weight: 800;
   font-size: clamp(24px, 2vw + 14px, 32px);
   line-height: 1.25;
-  color: var(--green);
+  color: var(--accent);
   margin-top: 56px;
 }
 
@@ -668,9 +760,9 @@ p { margin: 0; }
   border-radius: var(--radius-md);
 }
 .faq__item > summary::-webkit-details-marker { display: none; }
-.faq__item > summary::after { content: "+"; color: var(--green); font-size: 22px; line-height: 1.2; flex: none; }
+.faq__item > summary::after { content: "+"; color: var(--accent); font-size: 22px; line-height: 1.2; flex: none; }
 .faq__item[open] > summary::after { content: "−"; }
-.faq__item > summary:hover { box-shadow: inset 0 0 0 2px var(--green); }
+.faq__item > summary:hover { box-shadow: inset 0 0 0 2px var(--accent); }
 .faq__item > p { padding: 0 28px 24px; color: var(--muted); }
 
 .signature { font-style: italic; }
@@ -729,6 +821,11 @@ p { margin: 0; }
   transition: filter 0.2s, opacity 0.2s;
 }
 .partners a:hover img { filter: none; opacity: 1; }
+@media (prefers-color-scheme: dark) {
+  /* Logos à fond blanc : on les pose sur une pastille claire plutôt que de les fondre dans le fond */
+  .partners a { background: #fff; padding: 6px 12px; border-radius: 12px; }
+  .partners img { mix-blend-mode: normal; opacity: 1; }
+}
 
 .footer-meta {
   display: flex;
@@ -739,7 +836,65 @@ p { margin: 0; }
   color: var(--muted);
 }
 .footer-meta address { font-style: normal; display: inline; }
-.footer-meta a { color: var(--green); }
+.footer-meta a { color: var(--accent); }
+
+/* --- Menu déroulant (mobile) ----------------------------------------------
+   Attribut popover : ouverture, fermeture (Échap, clic à côté) et accessibilité sont gérés par le navigateur,
+   sans JavaScript. Sans support de popover, le menu reste affiché en clair comme sur ordinateur. */
+
+@media (max-width: 860px) {
+  @supports selector(:popover-open) {
+    .site-header { flex-wrap: nowrap; }
+
+    .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+      width: 48px;
+      height: 48px;
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: var(--card);
+      color: var(--ink);
+      font: 600 16px/1.2 var(--font-text);
+      cursor: pointer;
+    }
+    .menu-toggle:hover { border-color: var(--accent); color: var(--accent); }
+    .menu-toggle__close { display: none; }
+    .menu-toggle:has(+ :popover-open) .menu-toggle__open { display: none; }
+    .menu-toggle:has(+ :popover-open) .menu-toggle__close { display: block; }
+
+    .site-nav {
+      /* Panneau posé sous l'en-tête, sur toute la largeur ; position absolue : il suit le défilement de la page */
+      position: absolute;
+      inset: 108px var(--gutter) auto;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 12px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 17px;
+      box-shadow: 0 16px 40px rgb(0 0 0 / 0.18);
+    }
+    .site-nav:not(:popover-open) { display: none; }
+    .site-nav nav { display: block; }
+    .site-nav ul { flex-direction: column; gap: 2px; }
+    .site-nav a { padding: 12px 16px; border-radius: var(--radius-md); }
+    .site-nav a[aria-current="page"] { background: var(--sand); color: var(--accent); font-weight: 600; }
+
+    /* Langues : deux pastilles côte à côte, séparées des pages par un filet */
+    .site-nav nav + nav { padding-top: 12px; border-top: 1px solid var(--line); }
+    .site-nav .lang-switch { flex-direction: row; gap: 8px; padding: 0; border: 0; border-radius: 0; }
+    .lang-switch li + li::before { content: none; }
+    .site-nav .lang-switch a { padding: 10px 20px; border: 1px solid var(--line); border-radius: var(--radius-pill); text-decoration: none; }
+    .site-nav .lang-switch a[aria-current="page"] { border-color: var(--accent); background: transparent; }
+  }
+}
 
 /* --- Petits écrans ------------------------------------------------------- */
 
@@ -749,12 +904,7 @@ p { margin: 0; }
   .reports-section h2,
   .history h2 { line-height: 1.2; }
   .section-title { margin-bottom: 32px; }
-  .site-header { gap: 8px; padding-block: 16px; }
-  .site-nav { gap: 4px 8px; }
-  .site-nav nav { display: contents; }
-  .site-nav ul { gap: 0; }
-  .site-nav a { padding: 8px 10px; }
-  .site-nav .lang-switch a { padding: 8px 6px; }
+  .site-header { padding-block: 16px; }
   .hero { gap: 40px; }
   .link-card { padding: 18px 20px; font-size: 17px; }
   .faq__item > summary { padding: 18px 20px; font-size: 17px; }
@@ -773,7 +923,7 @@ p { margin: 0; }
 }
 
 @media print {
-  .site-nav, .skip-link, .actions, .cta { display: none; }
+  .site-nav, .menu-toggle, .skip-link, .actions, .cta { display: none; }
   .inverse, .amenity--dark { background: none; }
   .inverse, .inverse *, .amenity--dark, .amenity--dark * { color: #000 !important; }
   .poster { transform: none; box-shadow: none; max-width: 180px; }

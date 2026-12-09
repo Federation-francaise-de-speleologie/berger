@@ -1,6 +1,9 @@
 {{- /* Galerie de photos, contenant des {{< photo src="…" alt="…" >}}.
-     Trois colonnes si le nombre de photos (hors panoramas) est un multiple de 3, sinon deux. */ -}}
-{{- $normales := strings.Count `class="gallery__item"` .Inner -}}
-<ul class="gallery{{ if eq (mod $normales 3) 0 }} gallery--three-cols{{ end }}" aria-label="{{ i18n "gallery" | htmlUnescape }}">
-{{ .Inner }}
+     Trois colonnes si le nombre de photos (hors panoramas) est un multiple de 3, sinon deux.
+     Chaque photo se déclare dans le Store « normales » de la galerie (voir photo.html) :
+     on évalue donc .Inner d'abord, puis on lit le compte. */ -}}
+{{- $photos := .Inner -}}
+{{- $normales := .Store.Get "normales" | default 0 -}}
+<ul class="gallery{{ if eq (mod $normales 3) 0 }} gallery--three-cols{{ end }}" aria-label="{{ partial "attr.html" (i18n "gallery") }}">
+{{ $photos }}
 </ul>

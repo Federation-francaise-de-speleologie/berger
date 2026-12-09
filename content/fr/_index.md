@@ -1,15 +1,10 @@
 ---
 # Page d'accueil : tous les textes sont ci-dessous, la mise en page est dans layouts/home.html
-title: "Berger 2027 · 17 juillet – 8 août · Méaudre, Vercors"
-description: "Rassemblement international de la FFS au gouffre Berger, du 17 juillet au 8 août 2027. Camp de base à Méaudre (Vercors)."
-titre_partage: "Berger 2027 : descendre le Berger, cet été"
-dates:
-  debut: "17 juillet"
-  liaison: "au"
-  fin: "8 août 2027"
-  lieu: "Méaudre, Vercors"
-titre: "Descendre<br>le Berger, cet été."
-chapo: "Pendant trois semaines, des équipes du monde entier se relaient dans le gouffre pour l'explorer et l'entretenir. Chacune vient quelques jours, le temps de sa descente, et pose son sac au camp de base."
+title: "{nom} · {periode} · {lieu}"
+description: "Rassemblement international de la FFS au gouffre Berger, {dates}. Camp de base à {commune} (Vercors)."
+titre_partage: "{nom} : cet été, on descend dans le Berger"
+titre: "Cet été,<br>on descend dans le Berger."
+chapo: "Pendant trois semaines, des équipes du monde entier se relaient dans le gouffre pour l'explorer et l'entretenir. Chacune séjourne quelques jours au camp de base, le temps de sa descente."
 bouton_etapes: "Participer"
 bouton_camp: "Le camp de base"
 chiffres:
@@ -28,55 +23,63 @@ chiffres:
       valeur: "FR · EN"
       note: "Accueil international"
 etapes:
-  titre: "Partant&nbsp;? Voici le chemin."
+  titre: "Partant&nbsp;? Voici les étapes."
   liste:
-    - titre: "Je lis les règles"
+    - id: regles
+      titre: "Je lis les règles"
       texte: "Sécurité, fonctionnement du camp et engagement d'entretien de la cavité."
-    - titre: "Je trouve mon équipe"
+    - id: equipe
+      titre: "Je trouve mon équipe"
       texte: "On descend toujours en équipe. Le groupe Facebook aide à se retrouver."
-    - titre: "Je m'inscris"
-      texte: "Inscription individuelle : demande le formulaire par e-mail."
-    - titre: "Je descends"
-      texte: "Briefing au camp la veille, descente avec ton équipe, et les sacs de déchets remontés."
+    - id: inscription
+      titre: "Je m'inscris"
+      texte: "L'inscription est individuelle : demande le formulaire par e-mail."
+      texte_ferme: "Les inscriptions sont closes : le rassemblement est complet."
+    - id: descente
+      titre: "Je descends"
+      texte: "Briefing au camp la veille, descente avec ton équipe, retour avec les sacs de déchets."
 camp:
   surtitre: "Le camp de base"
   titre: "Ta base, le temps de ta descente"
-  texte: "On y arrive au plus tard la veille de sa descente, pour le briefing, et on y souffle en remontant. Le camp s'installe à la Ferme des Prés Lauzés, près de Méaudre, à deux pas de la Spéléo-Tour José Mulot&nbsp;: le lieu où les équipes se croisent et se racontent le gouffre."
-  prix: "5&nbsp;€"
-  prix_unite: "par personne et par jour"
-  prix_note: "À régler sur place, pour les jours où tu es là. Non obligatoire, mais vivement recommandé."
+  texte: "Tu y arrives au plus tard la veille de ta descente, pour le briefing, et tu y reprends ton souffle en remontant. Le camp s'installe à la Ferme des Prés Lauzés, près de Méaudre, à deux pas de la Spéléo-Tour José Mulot&nbsp;: le lieu où les équipes se croisent et se racontent le gouffre."
+  prix: "{prix_nuit}"
+  prix_unite: "par personne et par nuit"
+  prix_note: "Deux nuits ({prix_forfait}) sont comprises dans l'inscription&nbsp;; les suivantes se règlent sur place. Loger au camp n'est pas obligatoire, mais vivement recommandé."
   equipements_label: "Équipements du camp"
   equipements:
-    - titre: "Tentes et camping-cars"
-      texte: "Chacun vient avec son hébergement."
-    - titre: "Repas du soir"
+    - id: tentes
+      titre: "Tentes et camping-cars"
+      texte: "Chacun apporte son hébergement."
+    - id: repas
+      titre: "Repas du soir"
       texte: "Un vrai repas, préparé chaque soir par l'équipe de bénévoles."
-    - titre: "Douches chaudes"
+    - id: douches
+      titre: "Douches chaudes"
       texte: "Eau courante, toilettes sèches, espace vaisselle."
-    - titre: "Électricité"
+    - id: electricite
+      titre: "Électricité"
       texte: "Pour recharger frontales et téléphones."
-    - titre: "Buvette"
-      texte: "Et des espaces de convivialité abrités."
-    - titre: "Briefing obligatoire"
-      texte: "Présence au camp la veille de ta descente, pour le briefing du soir."
+    - id: buvette
+      titre: "Buvette"
+      texte: "Et des espaces conviviaux à l'abri."
+    - id: briefing
+      titre: "Briefing obligatoire"
+      texte: "Sois au camp la veille de ta descente, pour le briefing du soir."
   lien: "Tout savoir sur le camp de base"
 infos:
   titre: "Tout pour préparer ta venue"
   texte: "Documents utiles et réponses aux questions qu'on nous pose chaque année."
   liens:
-    - texte: "Règles de sécurité"
-      page: "regles"
-    - texte: "Le gouffre en détail"
-      page: "gouffre"
-    - texte: "Questions fréquentes"
-      page: "faq"
+    - page: "regles"     # libellé : titre de la page
+    - page: "gouffre"
+    - page: "faq"
     - texte: "Autres cavités des environs"
       fichier: "docs/Berger_et_autres_cavites_alentour.pdf"
     - texte: "Groupe Facebook du camp"
       externe: "facebook"
 histoire:
   titre: "Ici, on a franchi les 1&#8239;000 mètres"
-  texte: "Le 10 août 1956, l'exploration du Berger atteint −1&#8239;122&nbsp;m&nbsp;: une première mondiale. Le rassemblement perpétue cette histoire en ouvrant le gouffre à tous les spéléos préparés."
+  texte: "Le 10 août 1956, l'exploration du Berger atteint −1&#8239;122&nbsp;m&nbsp;: une première mondiale. Le rassemblement prolonge cette histoire en ouvrant le gouffre à tous les spéléos bien préparés."
   lien: "En savoir plus<span class=\"sr-only\"> sur le record de 1956</span>"
 rapports:
   titre: "Revivre les éditions précédentes"

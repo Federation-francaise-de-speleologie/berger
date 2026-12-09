@@ -1,0 +1,5 @@
+{{- /* Texte rédigé à placer dans la valeur d'un ATTRIBUT (alt, aria-label, content…).
+     Les entités des textes (&nbsp;…) sont décodées ici ; Hugo réécrit ensuite l'attribut.
+     Les emplacements {nom}, {dates}… sont remplacés (voir variables.html).
+     Pour le contenu d'une balise, utiliser texte.html. */ -}}
+{{- return (partial "variables.html" . | htmlUnescape) -}}

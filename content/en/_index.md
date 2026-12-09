@@ -1,15 +1,10 @@
 ---
 # Page d'accueil : tous les textes sont ci-dessous, la mise en page est dans layouts/home.html
-title: "Berger 2027 · 17 July – 8 August · Méaudre, Vercors"
-description: "The French Federation of Speleology's international gathering at the Gouffre Berger, 17 July to 8 August 2027. Base camp in Méaudre (Vercors, France)."
-titre_partage: "Berger 2027: descend the Berger this summer"
-dates:
-  debut: "17 July"
-  liaison: "to"
-  fin: "8 August 2027"
-  lieu: "Méaudre, Vercors"
-titre: "Descend<br>the Berger this summer."
-chapo: "For three weeks, teams from all over the world take turns in the cave to explore it and look after it. Each team comes for a few days, just long enough for its descent, and drops its bags at base camp."
+title: "{nom} · {periode} · {lieu}"
+description: "The French Federation of Speleology's international gathering at the Gouffre Berger, {dates}. Base camp in {commune} (Vercors, France)."
+titre_partage: "{nom}: this summer, we're going down the Berger"
+titre: "This summer,<br>we're going down the Berger."
+chapo: "For three weeks, teams from all over the world take turns in the cave to explore it and look after it. Each team stays at base camp for a few days, just long enough for its descent."
 bouton_etapes: "Take part"
 bouton_camp: "Base camp"
 chiffres:
@@ -28,48 +23,56 @@ chiffres:
       valeur: "FR · EN"
       note: "International welcome"
 etapes:
-  titre: "Up for it? Here's the way."
+  titre: "Up for it? Here are the steps."
   liste:
-    - titre: "I read the rules"
+    - id: regles
+      titre: "I read the rules"
       texte: "Safety, how the camp works, and the commitment to look after the cave."
-    - titre: "I find my team"
+    - id: equipe
+      titre: "I find my team"
       texte: "We always go down as a team. The Facebook group helps people team up."
-    - titre: "I register"
-      texte: "Individual registration: request the form by email."
-    - titre: "I go down"
-      texte: "Briefing at camp the evening before, the descent with your team, and the rubbish bags brought back up."
+    - id: inscription
+      titre: "I register"
+      texte: "Registration is individual: request the form by email."
+      texte_ferme: "Registration is closed: the gathering is full."
+    - id: descente
+      titre: "I go down"
+      texte: "Briefing at camp the evening before, descent with your team, and back up with the rubbish bags."
 camp:
   surtitre: "Base camp"
   titre: "Your base for the time of your descent"
   texte: "You arrive the day before your descent at the latest, for the briefing, and catch your breath there once you're back up. The camp is set up at the Ferme des Prés Lauzés, near Méaudre, a stone's throw from the José Mulot Spéléo-Tour: the place where teams cross paths and swap stories of the cave."
-  prix: "€5"
-  prix_unite: "per person per day"
-  prix_note: "Paid on site, for the days you're there. Not compulsory, but strongly recommended."
+  prix: "{prix_nuit}"
+  prix_unite: "per person per night"
+  prix_note: "Two nights ({prix_forfait}) are included in the registration fee; any further nights are paid on site. Staying at the camp is not compulsory, but strongly recommended."
   equipements_label: "Camp facilities"
   equipements:
-    - titre: "Tents and campervans"
+    - id: tentes
+      titre: "Tents and campervans"
       texte: "Everyone brings their own accommodation."
-    - titre: "Evening meal"
+    - id: repas
+      titre: "Evening meal"
       texte: "A proper meal, cooked every evening by the volunteer team."
-    - titre: "Hot showers"
+    - id: douches
+      titre: "Hot showers"
       texte: "Running water, dry toilets, washing-up area."
-    - titre: "Electricity"
+    - id: electricite
+      titre: "Electricity"
       texte: "To charge headlamps and phones."
-    - titre: "Bar"
+    - id: buvette
+      titre: "Bar"
       texte: "And sheltered spaces to get together."
-    - titre: "Compulsory briefing"
+    - id: briefing
+      titre: "Compulsory briefing"
       texte: "Be at camp the day before your descent for the evening briefing."
   lien: "All about base camp"
 infos:
   titre: "Everything you need to prepare your trip"
   texte: "Useful documents and answers to the questions we get asked every year."
   liens:
-    - texte: "Safety rules"
-      page: "regles"
-    - texte: "The cave in detail"
-      page: "gouffre"
-    - texte: "Frequently asked questions"
-      page: "faq"
+    - page: "regles"     # libellé : titre de la page
+    - page: "gouffre"
+    - page: "faq"
     - texte: "Other caves nearby"
       fichier: "docs/Berger_et_autres_cavites_alentour.pdf"
     - texte: "Camp Facebook group"

@@ -1,23 +1,23 @@
 ---
 title: "Base camp"
-description: "Berger 2027 base camp at the Ferme des Prés Lauzés near Méaudre: facilities, price, access and photos."
+description: "{nom} base camp at the {ferme} near {commune}: facilities, price, access and photos."
 chapo: "At the Ferme des Prés Lauzés near Méaudre, a stone's throw from the José Mulot Spéléo-Tour."
 ---
 
 As in previous years, base camp is set up at the [Ferme des Prés Lauzés](https://fermedespreslauzes.net/), near Méaudre, a stone's throw from the José Mulot Spéléo-Tour.
 
-Camping in tents or campervans. You'll find running water, dry toilets, hot showers, electricity, a washing-up area, a bar and sheltered spaces to get together. No neighbours, apart from the farm animals!
+You camp in a tent or a campervan. You'll find running water, dry toilets, hot showers, electricity, a washing-up area, a bar and sheltered spaces to get together. No neighbours, apart from the farm animals!
 
-Every evening, the volunteer team serves quality meals, unanimously praised at previous editions!
+Every evening, the volunteer team serves a quality meal, unanimously praised at previous editions!
 
 {{< chiffres >}}
-{{< chiffre libelle="Price" valeur="€5 per person per day" note="Paid on site" >}}
+{{< chiffre libelle="Price" valeur="{prix_nuit} per person per night" note="Two nights included in the registration fee, further nights paid on site" >}}
 {{< chiffre libelle="Accommodation" valeur="Tents and campervans" note="Bring your own" >}}
 {{< chiffre libelle="Location" valeur="45°08′24″&nbsp;N · 5°31′00″&nbsp;E" note="Hamlet of Cochet, Méaudre" >}}
 {{< /chiffres >}}
 
 {{< encadre titre="important" >}}
-Berger 2027 is a gathering, which means a place where people meet: it is one of the most rewarding aspects of the camp, so make the most of it! Staying here for your trip is not compulsory, but it is highly recommended. Besides, you must be at camp the day before your descent for the evening briefing, and you will need to bring back the rubbish bags taken out of the cave!
+{nom} is a gathering: people come to meet one another too, and it is one of the most rewarding aspects of the camp. Make the most of it! Sleeping at the camp is not compulsory, but it is highly recommended: two nights are included in the registration fee anyway. You must, however, be at camp the day before your descent for the evening briefing, and you will need to bring back the rubbish bags taken out of the cave!
 {{< /encadre >}}
 
 ## Getting to camp
@@ -41,4 +41,4 @@ Berger 2027 is a gathering, which means a place where people meet: it is one of 
 {{< photo src="camp-05" alt="Panorama of the camp: tents and cars scattered across a large meadow, white marquees on the right, forest behind." >}}
 {{< /galerie >}}
 
-{{< conclusion >}}At Berger 2027 base camp: meetings, sharing and good company. Welcome!{{< /conclusion >}}
+{{< conclusion >}}At {nom} base camp: meetings, sharing and good company. Welcome!{{< /conclusion >}}

@@ -1,3 +1,9 @@
-{{- /* Bouton « Demander le formulaire d'inscription » (mailto). Paramètre : gauche (aligné à gauche). */ -}}
-{{- $objet := replace (urlquery (i18n "mail_subject" site.Params)) "+" "%20" -}}
-<p class="cta{{ if .gauche }} cta--left{{ end }}"><a class="btn btn--primary" href="{{ printf "mailto:%s?subject=%s" site.Params.inscription.mail $objet | safeURL }}">{{ i18n "cta" | safeHTML }}</a></p>
+{{- /* Bouton « Demander le formulaire d'inscription » (mailto), ou message « complet » quand les
+     inscriptions sont fermées (data/edition.yaml). Paramètre : gauche (aligné à gauche). */ -}}
+<p class="cta{{ if .gauche }} cta--left{{ end }}">
+{{- if (partial "edition.html").inscriptions_ouvertes -}}
+<a class="btn btn--primary" href="{{ (partial "adresse-lien.html" (dict "inscription" true)).href | safeURL }}">{{ partial "texte.html" (i18n "cta") }}</a>
+{{- else -}}
+<span class="cta__closed">{{ partial "texte.html" (i18n "registrations_closed") }}</span>
+{{- end -}}
+</p>

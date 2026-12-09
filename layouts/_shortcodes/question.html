@@ -1,4 +1,4 @@
 <details class="faq__item">
-  <summary>{{ .Get 0 | safeHTML }}</summary>
+  <summary>{{ partial "texte.html" (.Get 0) }}</summary>
   {{ .Inner | strings.TrimSpace | $.Page.RenderString (dict "display" "block") }}
 </details>

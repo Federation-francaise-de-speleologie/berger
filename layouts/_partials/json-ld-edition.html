@@ -1,0 +1,22 @@
+{{- /* Données structurées schema.org (Event) de l'édition en cours, pour le <head> de l'accueil.
+     Contexte : la page d'accueil (description, adresse). Les faits viennent du partial edition.html. */ -}}
+{{- $edition := partial "edition.html" -}}
+{{- $evenement := dict
+  "@context" "https://schema.org"
+  "@type" "Event"
+  "name" $edition.nom
+  "description" (partial "variables.html" .Description)
+  "inLanguage" site.Language.Lang
+  "url" .Permalink
+  "image" ($edition.affiche | absURL)
+  "startDate" $edition.debut_iso
+  "endDate" $edition.fin_iso
+  "eventStatus" "https://schema.org/EventScheduled"
+  "eventAttendanceMode" "https://schema.org/OfflineEventAttendanceMode"
+  "location" (dict "@type" "Place" "name" $edition.lieu.nom
+    "address" (dict "@type" "PostalAddress" "addressLocality" $edition.lieu.commune "postalCode" $edition.lieu.code_postal "addressCountry" $edition.lieu.pays))
+  "organizer" (dict "@type" "Organization" "name" "Fédération Française de Spéléologie et de Canyon" "url" "https://ffspeleo.fr")
+-}}
+<script type="application/ld+json">
+{{ $evenement | jsonify (dict "indent" "  " "noHTMLEscape" true) | safeJS }}
+</script>
