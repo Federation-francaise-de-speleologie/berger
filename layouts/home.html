@@ -97,18 +97,45 @@
 </section>
 {{- end }}
 
+{{- /* Histoire : le record de 1956, et à côté la vidéo YouTube sur le gouffre. Par respect de la vie
+     privée, on n'affiche d'abord qu'une vignette servie par le site : le lecteur YouTube (domaine
+     sans cookie) ne se charge qu'au clic. Sans JavaScript, la vignette mène à la vidéo sur YouTube. */}}
 {{- with $textes.histoire }}
+{{- $video := site.Params.video }}
+{{- $youtube := partial "adresse-lien.html" (dict "url" (printf "https://www.youtube.com/watch?v=%s" $video.id)) }}
 <section class="wrap history-section" aria-labelledby="histoire-titre">
   <div class="history inverse">
-    <p class="history__year" aria-hidden="true">1956</p>
     <div class="history__text">
+      <p class="history__year" aria-hidden="true">1956</p>
       <h2 id="histoire-titre">{{ partial "texte.html" .titre }}</h2>
       <p>{{ partial "texte.html" .texte }}</p>
       {{- $record := partial "adresse-lien.html" (dict "externe" "record1956") }}
-      <a href="{{ $record.href }}">{{ partial "texte.html" .lien }} {{ $fleche }}{{ partial "marque-lien.html" (dict "lien" $record "discret" true) }}</a>
+      <p class="history__lien"><a href="{{ $record.href }}">{{ partial "texte.html" .source_texte }}{{ partial "marque-lien.html" (dict "lien" $record) }}</a></p>
     </div>
+    <figure class="video">
+      <a class="video__vignette" href="{{ $youtube.href }}" data-lecteur="https://www.youtube-nocookie.com/embed/{{ $video.id }}?autoplay=1" data-titre="{{ partial "attr.html" .titre_video }}">
+        <img src="/{{ $video.vignette }}.webp" srcset="/{{ $video.vignette }}-640.webp 640w, /{{ $video.vignette }}.webp 1280w" sizes="(min-width: 960px) 480px, 90vw" width="1280" height="720" alt="" loading="lazy">
+        <span class="video__bouton"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><span>{{ partial "texte.html" .regarder }}<span class="sr-only"> ({{ partial "texte.html" .titre_video }})</span></span></span>
+      </a>
+      <figcaption class="history__lien"><a href="{{ $youtube.href }}">{{ partial "texte.html" .source_video }}{{ partial "marque-lien.html" (dict "lien" $youtube) }}</a></figcaption>
+    </figure>
   </div>
 </section>
+<script>
+  document.querySelectorAll('[data-lecteur]').forEach(function (vignette) {
+    vignette.addEventListener('click', function (evenement) {
+      evenement.preventDefault();
+      var lecteur = document.createElement('iframe');
+      lecteur.src = vignette.dataset.lecteur;
+      lecteur.title = vignette.dataset.titre;
+      lecteur.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      lecteur.allowFullscreen = true;
+      lecteur.referrerPolicy = 'strict-origin-when-cross-origin';
+      vignette.replaceWith(lecteur);
+      lecteur.focus();
+    });
+  });
+</script>
 {{- end }}
 
 {{- /* Rapports : les plus récents en tuiles (PDF), puis un lien vers la page de tous les rapports. */}}

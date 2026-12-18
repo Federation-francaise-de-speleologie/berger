@@ -80,7 +80,10 @@ infos:
 histoire:
   titre: "This is where caving first went past 1,000 metres"
   texte: "On 10 August 1956, the exploration of the Berger reached −1,122&nbsp;m: a world first. The gathering carries this story on by opening the cave to every well-prepared caver."
-  lien: "Find out more<span class=\"sr-only\"> about the 1956 record</span>"
+  source_texte: "gouffre-berger.com"
+  titre_video: "The Berger cave: its history and legacy (in French)"
+  regarder: "Watch the video"
+  source_video: "Documentary by Goupil glaiseux"
 rapports:
   titre: "Look back at previous editions"
 ---

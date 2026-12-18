@@ -35,7 +35,7 @@ leur base pour ces quelques jours, pas comme un séjour.
 4. Participer en 4 étapes (règles → équipe → inscription → descente) + bouton formulaire
 5. Le camp de base : « Ta base, le temps de ta descente », tarif par jour, 6 cartes équipements dont « Briefing obligatoire »
 6. Infos pratiques (liens)
-7. Bloc histoire 1956
+7. Bloc histoire 1956, avec la vidéo « Le gouffre Berger : son histoire et son héritage » (lecteur YouTube chargé au clic)
 8. Rapports des éditions précédentes
 9. Pied de page : partenaires (liens), adresse FFS, crédit photo de l'affiche
 

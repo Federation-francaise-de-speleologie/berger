@@ -80,7 +80,10 @@ infos:
 histoire:
   titre: "Ici, on a franchi les 1&#8239;000 mètres"
   texte: "Le 10 août 1956, l'exploration du Berger atteint −1&#8239;122&nbsp;m&nbsp;: une première mondiale. Le rassemblement prolonge cette histoire en ouvrant le gouffre à tous les spéléos bien préparés."
-  lien: "En savoir plus<span class=\"sr-only\"> sur le record de 1956</span>"
+  source_texte: "gouffre-berger.com"
+  titre_video: "Le gouffre Berger&nbsp;: son histoire et son héritage"
+  regarder: "Regarder la vidéo"
+  source_video: "Documentaire de Goupil glaiseux"
 rapports:
   titre: "Revivre les éditions précédentes"
 ---

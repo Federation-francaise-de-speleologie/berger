@@ -36,6 +36,10 @@ disableDefaultLanguageRedirect = true  # pas de page /fr/ qui redirige vers /
   record1956 = "https://gouffre-berger.com/record-monde-1956-1122-metres/"
   calameoCompte = "https://www.calameo.com/accounts/545296"
 
+[params.video]  # vidéo YouTube du bloc histoire de l'accueil
+  id = "d8QADVuOsH4"                         # identifiant, après « watch?v= » dans l'adresse
+  vignette = "assets/photos/video-histoire"  # image d'attente servie par le site (.webp et -640.webp)
+
 # --- Langues ------------------------------------------------------------------------------------
 [languages]
   [languages.fr]
