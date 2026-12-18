@@ -651,23 +651,28 @@ p { margin: 0; }
   list-style: none;
 }
 .report {
-  box-sizing: content-box; /* le ratio 3/4 porte sur le contenu, le padding s'ajoute */
-  aspect-ratio: 3 / 4;
-  border-radius: var(--radius-sm);
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  gap: 4px;
-  padding: 16px;
+  gap: 2px;
   color: var(--ink);
   text-decoration: none;
-  background: var(--tile);
 }
-.report:hover { color: var(--ink); box-shadow: inset 0 0 0 2px var(--accent); }
+.report__cover {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: right center; /* doubles pages : la couverture est à droite */
+  border-radius: var(--radius-sm);
+  background: var(--tile);
+  margin-bottom: 10px;
+}
+.report:hover { color: var(--ink); }
+.report:hover .report__cover { box-shadow: 0 0 0 3px var(--accent); }
 .report__year {
   font-family: var(--font-title);
   font-weight: 800;
-  font-size: 28px;
+  font-size: 24px;
   line-height: 1.1;
 }
 .report__meta { font-size: 14px; font-weight: 500; color: var(--muted); }

@@ -145,7 +145,7 @@
   <ul class="reports">
     {{- range first site.Params.rapportsAccueil $rapports }}
     {{- $rapport := partial "rapport.html" . }}
-    <li><a class="report" href="/{{ $rapport.pdf }}"><span class="sr-only">{{ partial "texte.html" (i18n "report") }} </span><span class="report__year">{{ .annee }}</span> <span class="report__meta">PDF · {{ partial "texte.html" $rapport.taille }}</span></a></li>
+    <li><a class="report" href="/{{ $rapport.pdf }}"><img class="report__cover" src="/{{ $rapport.couverture }}" width="{{ $rapport.dimensions.Width }}" height="{{ $rapport.dimensions.Height }}" alt="" loading="lazy"><span class="sr-only">{{ partial "texte.html" (i18n "report") }} </span><span class="report__year">{{ .annee }}</span> <span class="report__meta">PDF · {{ partial "texte.html" $rapport.taille }}</span></a></li>
     {{- end }}
   </ul>
   {{- $bornes := dict "fin" (index $rapports 0).annee "debut" (index $rapports (sub (len $rapports) 1)).annee }}
